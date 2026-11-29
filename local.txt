@@ -1,571 +1,52 @@
-1)
-Let's okay, then go fill it. Start with a sales hierarchy. So, Just a 2nd.  I'm sick. Uh, okay, we are recording. So from, from what I understood this today's call, they want everything in a, uh, sales team perspective, right?  hierarchy, not on a account or a user level. Yes. So, 12nd.  To what? I yeah, I did worse. You can just like let me know if it's correct or wrong.  My approach, right? Yeah, yeah. So we started with that target data.  Right? Not not with the SLTC user table or something, the target data. Okay.  We take the account ID off from the target fact table that we have. Right? Okay, yeah, okay.  And then we match it to the SMDC account dimension that we have. Together assigned owner. SMDC account live uh you're matching with?  Yeah, yeah, like, like, yes. Together, assigned owner, right? Okay, yeah.  And then we roam that owner up, through the management chain, and then we just match the signed-in user's NTID to get the role for them. Is it this? Yes, that's what even we are doing.  So, uh, maybe even I'll like, uh, share what we have implemented here. So this owner hierarchy table here, that is our user table, the account user table or something, right? Okay.  So what we have done is we've just flattened the data in a way, we are just considering uh, the columns, uh, one is the Federation identity, which is the, uh, you know, the user names. And another column that we are considering is the manager ID and the name. Okay, okay.  Yeah, yeah. So, uh, what we have done is we have just uh, looped through the user ID and manager ID. In a way that, like, you know, one particular, so we'll get something like this, let me share that with you 12nd.  So yeah, I think Monica was mentioning that she has some document which has a clear explanation of the semantic model. So we have created a, yeah, so we have created a document that has all transformissions that we have done for each table, but the flow, we have not created any document for that. Got it.  Okay. Yes. So we have like, you know, flattened the data in a way.  Let's say you're taking Alice, right? Like let's say she's an account owner. So she can only see her data.  Let's say Bob has access. Bob has access to his data and he can also see Alice's data. Let's say Bob is Alice's manager, and Diana is, let's say, the owner manager who can see everyone's data, including her data.  So this is the structure that we are following and we have flattened the data in that way. So use the Viewer Federation. I mean, the Federation ID, user ID and the manager ready.  So, like, we've just looped in, like, you know, with like, there were like 8 levels of hierarchy or something, actually. Okay, so we've just flattened the data and then we have done it like this. So this is the structure of our owner hierarchy table, and then this owner hierarchy table.  We have just connected it with the SMDC account live table. Okay, yeah, makes sense. Yeah.  So here, right, when we were connecting, I mean, you can try it out how it is working for you in sequel or something. But when we try to connect it with just using the account ID, we were not getting the mapping rate, like, uh, even though the account IDs were unique, But still, there was some issue, uh, you know, with the mapping and all. So, uh, like if you see account owner, not account ID, account owner, we try to, uh, uh, like try to map, but uh, initially when we try to use with the, uh, like we try to connect it, there was some gaps, so we try to create, uh, you know, uh, like uh, composite key while uh, connecting from the live to the, uh, pipeline uh, table.  The fact table, right? Where the valleys are there, there we have tried creating a composite. You can check that out.  If the sequel, it is working fine, connecting using just the account ID. Then it's fine. Then there is no issue, but we tried connecting using a composite gear.  We made a composite using account ID and account owner. Okay, account, ID, ID and account owner. No, the child connecting from live, the account live table to the pipeline fact table.  So that is how we are connecting currently. You can check this approach out. Okay, so this is so I'll send a sequel.  Uh, I'll send it in the chat and this is what I did to get that relationship. And it, it, it, it seems to be correct for me because we are also like, you know, like, uh, segregating it based on the, I think the pipeline as well as the partner. Okay.  Uh, 12nd. I'll just send the code. So this is what I did.  Oh, uh, sorry, I sent it to the... Geekman start, I guess. Okay.  Okay, six weeks, right? Okay, yeah, then fine. So this is for the people, like basically the internal users.  They use a table, right? This one? Yeah, use the use the table.  So we have the user ID name, title, manager ID, whether they're asking. That is the painting that we are doing from gamers user, as current flag. Correct, correct, correct.  Is the less standard, right? Okay. You, we have not put this filter.  We never use this filter, but you can confirm with her ones. Uh, till here is exactly our same implementation actually. Okay, so, okay, yeah, fine.  So we have the standard and a few more types as well. But yeah, I'll confirm. So this management role upright, each person plus every person beneath them, because you work manager ID.  So this is what you are mentioning, right? Yes, yes, this is exactly the thing that I was mentioning. Yes, correct.  So, yeah, even in during today's call, when a manager gets there, report accounts are. If you see her, it's it's it's basically from the user ID. Right?  You select them as the manager ID. And then, uh, you know, like, Yes, this manager already becomes the user ready and then again, you are trying to find the manager of manager and that's how you're getting a stress, right? Yes, yes.  Yes, that's exactly what we are doing, correct. Like a like a roller. Yes, it's just a chain, yeah.  Yes. That's one thing. And then uh, if you go into the pipeline target, right?  So, this is the fact table that I found. Uh, is it the fact table? is it the final one?  title and data. Five blend data final is effective, yes. Okay, awesome.  So, uh, I've taken the account key account ID. Okay. And then from the line, the live table, right, a code live table.  I've taken the account ID as well, again. Okay, okay. Okay.  So, so if you scroll down a bit, So this is what I'm doing here. Basically, I'm just joining the account line. Account ID on account ID.  Yeah. I would suggest once, if you can get the data validated from her rate, after doing this. Yeah.  Okay. That would be better because we were trying to do the same thing. But there were some gaps in the data, like account ID and I mean, like connecting directly with the account ID.  Few things were not matching properly. If, yeah, that's why we created a composite key on both the sides and we tried to match it with that. So again, the composite use account ID uh, with account owner.  Account owner key. I mean, like account owner column in the live table is a key. So that Those 2 keys, uh, we created a composite and we try to join.  You can get this uh, uh, validated ones with her if she says that is fine. You can go forward with this itself. Because we had some issues there, that's why I'm just like, you know, pointing that out to you.  Oh yeah, sounds good. Uh, we use the pipeline, pipeline, uh, whatever it is, like, well, pulpum, cream. And then if you scroll down, it is the cello target by the partner.  Right? So we are taking the partner SFDC ID here. To match it with the company.  Yes, correct. That's correct. So, so, yeah.  So do you already have table built for exactly the same function here? Like what I'm doing is, everything is like... So, uh, currently what we are doing, right, for pipeline, the owner manager and account owner, uh, and for sell out the, uh, seller partner and uh, uh, what is this?  The, again, they're also the uh, owner manager. Everything is coming from the, um, account live table only like for us. From here.  So we have this one single table. Initially we had like multiple tables for sellout and pipeline, but now everything is coming from here only. Okay.  So this account live composite table. Here, to sell out, we connect using the account ID only. Okay, okay.  Account ID and key partner, RFDC ID, the one which you mentioned, right? exactly correct. And here we what you are suggesting is we can make use of this composite table after confirming with limb if what we did right now, it's not like correct as per the radar validation.  After she does the validation. Yes. So, I mean, like, what I'm saying is this table itself has this one single table has data for both, like, you know, for sellout also and for pipeline also.  Like seller partner, and here... So right now, does it have, like, whatever I mean, I go at this one table? Single table.  Yes, this has all the details. This has account ID. This is account owner.  This is the partner name, partner ID. Uh, account ID, account owner ID. Everything is available in this one table.  Okay. Yes. What is the name of the table?  It is account live, composite, okay? SFDC account live composite. Okay.  So, DC. Okay. Yeah. So, so what I'm understanding is, Uh, this is nothing, but the source is the account live table.  You've just added a composite gear for account ID, concatenated with the account owner ID. So that's that's the only column that has been added here extra and we have renamed it to SFDC account live composite. that's all. Okay.  Yeah. And this is safe planning model, V31D, CM one. Okay, so I, what I think is we can use this single SFDC account like composite, as a shared account, looker for both the target types.  Yes. Like for both. Yes, sell out a bit, correct.  Yeah, as well as partners, you know? And uh, maybe we can join the account owner to the flattened owner hierarchy, and then just match it based on the signed in users. Yes, correct.  Yes, correct. Okay, this one table? We are exactly doing that here.  Yeah. So, so. We are going to join partner SFDCID.  To the account ID. In this, uh, SFD Slack on live debut to get the partners out. Yes, you connect.  Yes. sell out, yes. Correct. So in the in the pipeline table, we have accounted your account number already, something, right?  Both are there. in the sack table. Oh, okay, then I can just connect the, like, you know, like, join with the account daddy or account owner already? something.  Yeah, actually, we tried connecting with account ID only, thinking that that's the lowest level of granularity present there. But, uh, yeah, uh, like as I mentioned, right? The mapping wasn't like, it seemed correct to us, but then when we were trying to, like how we usually valid it is, we'll try adding the connections, it will create a power be a report, and like, you know, manually see if there is any relationships that don't make sense or if there are any blanks or something.  So there are a lot of blanks popping up after connecting the account ID. Okay. You can check that if that is not happening in your case, then you are good to go, I think.  You can do that, account, account ID, account ID. Not toner ID, account ID would be correct, I think. Okay, okay.  But, uh, here, again, like uh, for us, it's uh, account ID and account owner ready, composite key connected. So that's how we are doing, and actually, like, Lin also suggested this only to us. Okay, sounds good.  Okay. Okay. Okay, okay.  Yeah, makes sense. Sorry, then we'll get the partner sent out and then the pipeline easily, this one table. Then we connected with the SFDC account like compass.  Yes. With the key partner SFTC and the pipeline. Uh, Rupik, one second.  I will just note it down. I'll just put it here. So the partner sell out and the pipeline comes from SFTC account live composer, right?  Yes. Okay. So, these are the 2 things, and then, uh, we have got, Pipeline.  Pipeline. So these are the 33 tables, right? I've sent it in the Eats. that we are gonna look at.  To join. Yes. Key partner, key partner SMTC IDs for sellout.  Yeah, and that's... Yeah. Yes.  Okay, awesome. Okay, perfect. So, this is done then.  If it works, I accent. So I think most of the things that are put in in the above code is like matching, right? Most of it?  Matching, yes, yes, yes, yes. And that's, yeah, then, yeah, she'll probably tell the same thing, I guess. We have to create a composite key or something.  Yeah, that's fine. Uh, yeah, we can, we can go to the, this thing. What is this?  The DPM? DPM. Yeah.  Okay. So, uh, At the bottom of the semantic model, right? We have all the security tables lined up.  So, uh, starting from VP2, I think it's the go to market one. Yeah. So go to market is nothing but the customer, right?  So, uh, how this DPM is working currently is, if a certain NTID is present with a certain value, that NTID will be able to see that value. Like, let's say, I have, uh, just like, just for example, if my NTID is present with the value Apple, so I can only see the Apple customer. So that's how the filtration is happening and it is connecting it, uh, connecting to the go to market, filtering the customer, and then, uh, like going forward, it is connected to, let's say, the selling table.  So I'll, from in the fact table, I'll be only able to see the Apple customer. So that's how it's happening. That's how the security is filtering everything.  So this, these tables that are present, right, the VP 2, uh, the team security VP 2, uh, then this is um, mega region, then this is value chain, uh, then these are the colors. So, uh, you can see, uh, I mean, like what we have done is we have, uh, we, we, we've built uh, measures here in the table. We have, we have joined the fact tables to the measure color measure table, but we have made, made them inactive and we have great measures like something like if, uh, if, like, let's say, is for selling, let me show you an example maybe.  Yeah. So units. So if you see this measure rate, it says that, uh, if the NTIDs, if the value is present in blue bridge, then only that person will be able to see either blue measure.  So why we didn't connect it here is because it was canceling, like there were many other, uh, you know, security tables available, right? So Miss uh, color measure and other things were getting canceled out. So this is something very specific to semantic models.  I don't think you'll face this issue while implementing in your case. But yeah. So that's, yeah, that's the thing.  I don't, I do not know if, like, you know, like they're going to make use of this semantic model directly. Okay, okay. Or if we have to read, so from what I can understand, from today's call with Edwin Mus, he doesn't want us to, you know, like rebuild this logic or anything. wants to make use of the existing them thing that you have built for this.  Okay, okay. So that's what we have to see, like how we are going to use this dim. I mean, this person I'm taking modeling for the TPM.  Okay, so as a whole, how it is working is for every, uh, you know, like, uh, how, uh, like, let's say for uh, profit center or for the value chain, for the region or or for the business unit, every table, these base tables will have the value, the NTT is already present. Like who has access to what? So, okay.  It's just like the colors as well right? Colors as well, yes. Everything is set up.  It's just that it is just filtering out that way, like, you know, uh, I mean, like, I mean, like, let's say if you're, if you want to filter out on the product group family, looking into selling table or something, So every security table would be connected to the fact table. So, uh, what is happening is, the secure, the semantic model, like, starts filtering through the table itself, like, because it's going upwards, right? Like from here, if you see, the flow is upwards, so it is just filtering out the data for you with the fact table.  So that's how all the security tables are working. So, like, what exactly is this, like, color measures and everything? And why do we need that?  So, yeah. Yeah. So, uh, if you see in our sell in, sell out, sell through, we'll have the units and dollars, right?  And in pipeline, also units, dollars and cost something like this would be available. So only certain people are allowed to see certain units or revenue and all. So, uh, like, if you see the red color would be connected to Uh, red bridge, yeah.  So the red will be connected to sell out table, so sell out, you know, it's key measure units, I think, 12nd. Yeah, so sellout will have some measure that it's masking here. So if you see, sell out, let me just take that example itself, I think, otherwise.  Oh, I'll just be back in a minute. 12nd. Yeah. Yeah, yeah, sure.  So, uh, Rudik, if you see, uh, we have created a measure, right? Like if the, uh, you know, if the value is there in uh, the Red Bridge table, they only will be able to see the key measure. So sell out dollar.  I mean, if, uh, for an example, if your name is there in the red bridge table, then only you'll be able to see the sellout dollar. This measure you'll only be able to see if your name is present in the Red Bridge table. Okay, okay.  So similarly, like each color corresponds to a different thing, like, you know, maybe like red color is for dollars, blues for units, and, you know, in some other table, green might be for dollars or something, and purple might be for, you know, units, example. So it's like that. Okay, okay, okay.  Got it, got it. So that's how the color measures are working. Okay.  Okay. Yeah, and we have the value chain, value chain, uh, in this table, there's nothing else but the sell in, sell through and sell out where, that is only the value in the uh, value chain. So, for every NTID, uh, there will be a value like, let's say, uh, for your name, let's say Ruthwick, and then the value can be sell in, comma sellout.  Okay. So I can always use those particular values. Yes, okay, okay.  And this is connected, so every table has a valid chain column. So the value chain is connected to the different columns in like different tables. So that's how this is filtering out the data.  So only certain people can see, you know, based on the value chain also. So that's how the TPM is working currently. Got it, got it, got it.  Okay. Yeah. Let's just wait for site to come back if he has anything else to ask.  Yeah, yeah sure. And also, do we have the data available for TCP? Top and customer benefit?  Yeah, it'll be there in Dim Customer. Dim customer. Okay, okay.  Okay. Yeah, we'll have the TCB key and the customer name as a customer. DCP.  Yeah, sorry, I'm back. Also, Linda's message, I think it's right. She's telling correct conveniency.  Oh, okay. The account ID one you're saying? Yeah, I don't know if she took a look in that, but yeah, that's fine, I guess, let's see.  Okay. They keep changing the requirement. They keep changing it a lot.  No, like, see, we didn't have a clue what this DTM was. Lynn never told that we have to apply the DPM filter in this thing as well. Only the initial meeting also, right?  Yeah, that's how every time it happens, like even, see, initially when we applied the DPM, there was only value chain and the colors. We never knew about mega region, VP2 and product group and everything like that. Then later on when we were validating the data with her, that time she was like, this is not right.  Where are the other security filters? He can't see this, that knowledge she started saying and that's when we understood that we have to, you know, figure out and implement all the other security tables as well. Yeah.  That's fine. I mean, can't do anything. We hardly have like 3 more 43 more days left.  When is the final table for you guys? Uh, I think we have to complete everything by Monday. November.  Yeah, for WWS, it is on Monday and then the entire on the UI combined UIs on 18th. Oh, okay, okay, okay. You guys are not on leave tomorrow and day after?  I don't think so. No, please. Yeah.  Like, It's going tight, both the products, especially this one. You're part of both BMS and RFE, both uh... Yeah.  Yeah, yeah, as soon as this one. Usually, it was an RFP only, and after they wanted to, you know, like build this application, it's in the Arab meetings application team, so. Okay, okay.  Okay, so uh, 12nd. I just notice even, I just take the screenshot. Can you zoom in a bit?  Yes. Okay, this is available, right, anyway? sales plan.  Yeah, yeah, this is available. yeah. This sales planning model V3, yeah. Okay Security, BP2.  If you guys have any doubts, right, tomorrow or day after, you can reach out to me. I'm not sure if I'll be carrying my laptop, but I'll connect using my phone. Yeah, that would be great, yes.  Thank you so much. So, okay. So how the DPM works in the uh, this model, right?  What I understand is, Basically you're matching the signed in uses in TAD or or whatever, identified. Exactly, yeah. DPM security tables.  Yes. And leave to your, there, basic. Yeah.  Yeah. So what you have done is that NTID rate, we have just configured one, uh, uh, you know, role here, uh, maybe show you. Okay.  How are you going to make use of this semantic model if it's already built? I don't think so, you can this way. I am not sure because it is taking, see, internally, we have, we've just put in a DAX query here.  Uh saying NTID is equal to user principle name. So, that's what is filtering out from here. Like, what, like, let's say you have logged in and your name is there in the uh, VP 2 table with a value.  So it is taking your NTID as user principle and then it is filtering out all the data statics from here to the fact table. So the filtering in like actually happens from, uh, that, that day only. Okay, okay.  Yeah, yeah, it makes sense. So this basically this table, it contains the dimension values and the colors. each user is permitted to access, right? Yes, correct.  For, for, for, if we take this VP2, it has the NTAD, UPM, dim and value. Yes. We've been to security TV.  Okay. Maybe I can share a query with you so that it's easier for you to validate. Yeah.  Nothing. I mean, just, uh, you know, try to concatenate, uh, so I can, uh, combine everything and, you know, for every NTID. What values can a person see or something?  I think this one's this one only. I don't think this past the DPM. Because I think tomorrow I'll have to work with completely or not because today I I was working on this completely.  I didn't work on RSP at all. have to catch up. Try this DPM. This is nothing, but for every NTID, with respect to all the security tables, what values are present?  That all. Okay, okay, okay. So it'll be easier for you to validate like if you're validating or something, right?  So that'll be easier for you to check or have this for as a reference or something. God is good. I can try this query and check as well.  Okay, send it in, uh, okay, uh... Okay, okay. So, so yeah, basically, I think we just need to bring this, uh, layer, like, basically we can build like a, what I think is, maybe like a table we can build, where we'll have all the uses along with their, uh, you know, like the colors or like the value change, or we have to build like separate tables.  I'm not sure how this... So the query that I've given you, right? That is essentially doing the same thing.  Like, it's just that the, uh, I mean, like maybe what you're asking for, uh, in one single table, what no, uh, you know? Uh, values uh, are present for, with respect to everything, like, let's say VP2, value chain and everything, maybe you can refer that and maybe get an idea of how you require it to be. Okay, okay.  Makes sense. Maybe I'll share that with you also, I think. Yeah.  Yes, okay. Yeah, from the security perspective, this is what is implemented currently in our semantic model. So, so each role, basically, each role, they get, uh, I mean, sorry, each NTAD, each user.  They'll get a permission based on what fees we can look at. And those settings and diamonds, and all the details will be present in all these security details. Yes, correct.  So if my NDA is there, I'll, my value with a specific business unit will be present, or my value, uh, my NDAT with a specific mega region, or, uh, you know, the value chain, valley chain is nothing but selling, sell through, sell out. So maybe uh, this uh, using this table, maybe I can only see the sellout table and not uh, sell in, uh, sell through and all. So that way it's filtering out here, when the measures are basically the, The color measures are basically the units and dollars if it is masking it for me or not.  That way. Okay, perfect, makes sense. Yeah, there, this thing only here.  And then this is the sales hierarchy. that's all. Okay, sounds good, perfect. So yeah, I just ran the query.  I didn't, I do not see anything of here. It says no date available. I ran it in, uh, In WS2 notebook, uh, where uh, series planning, diblets will take off disconnected.  You saying there's no data there? No, it should be. There's no data available.  You can run it in the W's to Lake House. It's sequel end point, right? there?  itself I think you can run it. WH2 lake house. I don't think I have access.  Oh, yeah, I can create, I guess. I have been added as a member. You wanted to change your access?  Oh yeah, do you have admin access? Yes, yes. Oh yeah, then we can create ontology as well, right?  Oh, yeah. So I we need an ontology, right? Yeah.  So you can create like a new ontology item as well. After this. Oh, on Thursday, I was not able to create, actually.  Let me try that once again. Well, even you, okay. Yeah, yeah, yeah.  I know, I think it would be disabled that. I don't know whether it's already created previously, but yeah, I think ontology thing may be disabled or something. Only I think few people are able to create it.  I'm not sure. Maybe one escape prem from your group, maybe, or give him to create it, I guess. Yeah, maybe on tall, isn't it?  Your query. This native brain is able to create, you can reach you to Nitiv India. Yeah, okay.  Okay. Uh, you guys want any access from me or something? Like, I can change your access if you require if that's.  You can give me something, contribute or admin access. Yeah. But now I'm just reading and working from the data locally.  So that's fine. I haven't created like any notebook, but yeah. Okay, and Rutric.  The thing is already in advance. Okay. I mean, school and see and, you know, weird, music.  Okay, yeah. Is it working, good week? Mm, I just taking some time to load.  I'll, yeah, probably check it, like, I'll send you, like, uh, maybe like, The approach, what I understood, or maybe I can also like put up some approach. How we can build up that layer. I'll try doing that tomorrow whenever I have time, but you, you, you do from your son as well, do some research, I'm like, come up with how we can use that to integrate in our application.  Yeah, okay. Yeah. Uh.  This query will take some time, but yeah, you can use it as a reference. And so I tried it in the lake house. I'm trying it in Target to see database as well, but I don't see any values.  We, like, uh, can you open a sequel endpoint? Yeah, yeah. Oh, yeah, in the sequel, yeah.  In that, add as a new query and then try to run it over there. Try to select the entire code and then try to run the screen. Just a 2nd.  Can you spark sequel query? Yeah, maybe once again. I think there's something wrong in the query only.  Let me. Uh, I, I'll do one thing. I'll check the query and I'll give you the I'll send you guys the corrected one.  I think it's showing no data on the, yeah, that is the queries the issue. Okay. Okay, okay, great.  Perfect. Oh, yeah. Then, yeah, I think we are clearer from now than, like, if that's the, That's what they are looking for.  We just need to add these 2 layers along with the suprome, for the data access. possibility. Okay. Sounds good.  Okay. All inside. Yeah, you can reach out to me late tomorrow and day after in case if you have any doubts, right?  Yeah, I can connect. That's not an issue. Yeah.  Sure, say, yeah. Yeah. Okay.  Okay. Thanks so much. And if you can send me the query whenever you get time, then...  Yeah, yeah, I'll do it now. Okay, because it is still taking like to still running now. I don't know when...  Yeah, I mean, I think you can cancel it. I think there is some issue with the query only. I will send you the corrected one.  Okay, okay, sorry. Yeah Okay. Okay, thank you.  Bye bye. Okay, thanks, thanks, thanks. Yeah, yeah, bye.  I'll great day, bye. Bye bye.
+Share my screen. Yeah. I don't know, where Kartik was.  Yeah, I tried to message him yesterday. But I think he did not reply back. Uh, is this thing?  Still offline. Yeah, HD Loveline. I tried to reach him in Geek Mans as well.  Yeah. She's messaging me, Lisa in the group. Sorry, what?  No, no, I said, she was messaging me on the room. Oh, okay. Because they were doing their output, but, right?  Yeah, yeah. They have everything because I've already sent, I sent him the other 2 views yesterday in the morning except. Okay, okay.  They've been out since then. Got it, got it. So yeah, I did try to like build a table.  So at least like every NTID, like whenever a user tries to like login, along with the security colors over here. So, uh, so the security colors are assigned to like each person and what they are allowed to see. And they are like 5 colors, you know, like blue might be for selling units.  Uh, green is like $4 uh, yeah. And then, that's fine. So is this based on the mega region join and everything?  This is based on mega region, value chain. Everything? Uh, there's a lot of AP2s and uh...  So basically, water we had in the semantic model. Exactly, based on that, right? Yeah, yeah. be awesome.  Okay, okay. So what we need to do is we need to... Yeah, these are all there, right?  We need to basically authenticate the users whenever they log in, using these, all these metrics and what they are allowed to see and everything. Based on that, they it should be modified in the application, I guess. Uh can you repeat if you don't mind?  So, so, whenever a user locks in, match them against this ATA. NDA, correct? Okay.  Each of the fields, right? So basically you will be joining all these with a fact table as well, I guess. Okay.  Yeah. Right. All the, all the 4 or 5, 5, 5 tables, it says, send out, uh, my partner, partner, because it has all the uh, what is that?  12nd. I think it has, it has all the keys. Okay. that we require for, what is that?  The DPM. DPM. okay Just, yeah, if you go to, can you open one? Okay, go to the fabric, I'll tell you.  I don't know why fabric is acting weird today. Okay, go to workspace. WS2, sorry, sales planner folder.  Yeah, one second. Workspace, fabric. She wants us to deploy the Russian new version.  Say it's plan an app. And then here, yeah, that day wait, 2nd one, 2nd one. Or the 2nd one.  Yeah, close one item and it's gonna be the 2nd one. This one, right? Yeah.  Okay. So scroll down, open the, I mean, open open that. Yeah.  Go to the Sai schema. So if you open a table, like either pipeline targets or your sell-out partner, pipeline targets, not keys by playing targets. Okay.  So, If you see this, it'll have all the keys. Let's see, key value chain, key measure, and everything. So this is for each person, I guess, I assume, individual.  So we need to match each of these rows, right? Whatever that is there. based on the extraction that we have done. So it has all these measures if you see.  Oh, okay. Where is the NTID for this? Bit.  Go to the corner. We won't have ATAD, I assume. For this.  So we need to map it based on these these keys, right? Key geography, key product group we have seen. on that movie. But you go to market, everything.  So whenever a user logs in, right? So in that NTID table, I mean, the table that you have built, right? So we have all these keys over there as well.  So probably we have to join the fact table along with that table that you have created based on these keys. Okay, okay. And and and be sure only retrieve and show him the required rose that he has access to.  Because we know his ATA, right? Let's say in the pipeline table, in the pipeline view, right? Okay.  So, see match his NDAD. based on the keys. We will know what what he has to see in the view, right? We imagine in this in this table.  You know what he has to see, right? Based on all these keys. Okay, okay.  For what he has access to for what he has, he doesn't have access to. Correct, that's it. It's like a match straightforward match, I will free.  But yeah, again, you test it once. So, so do you want me to also, uh, what you're saying is like, do you want me to match this uh, data with the data and with the table that I've created? I'm not exactly sure how that match is going on with, right?  So, like, if you see the semantic model, they have, like, they mass it to region or something and all. I'm not sure exactly how that's done, but you just go through it. But ideally how it should work is, see.  Think logically. When a user be awesome, he needs to see only the views that he is allowed to see. Like, road level wise and col level wise.  Yeah, okay. We have 5 views. sell out, sell out my partner by playing gross margin everything. Right.  So... Out of these views, if only he needs to see few views, how are we going to do that? We already have 5 factors. with all these, you know, like keys in it, right?  Value changi, uh, these color tags and everything. So, we have these two. How how you'll guarantee the access.  Basically, you have to match match them with that fat table. Okay, okay. So for example, pipeline, we had all those keys.  If you go to the cello partner, you'll have all those keys as fit over there. So we have to match and give them the access, that's it. Okay.  The news that he is allowed to see. Got it, got it. Okay.  See, if you go to the, yeah, you have like the key product group, again, key geography is also there. key go to market is also there. Key segment is also there. So check out how you can match these, basically, that's it.  That's the important thing I would say. So my understanding about this table is like eat there, so like they're like every individual user over here, like one user per room. Yeah, RLS.  Okay. And that particular user is allowed to see these data like... It's not every single individual user, this is a fact table.  This is a record table. You go to the right, these are all like metric site. You have to restrict that user to view a particular record, a particular room.  Oh, okay, okay. So we are doing that. So each of these rows, it has all these keys.  Mm-hmm. So whether a user can access this particular particular, let's say that is a dollar in this particular room, whether he's allowed to see that particular amount at all. So that's what they're trying to hide through this RLS.  So how are you doing that? We need to match property back. So the check is the table that you have built. is exactly based on the semantic models. queries also are sent, right?  Yeah, yeah, yeah. Yeah, so exactly based on those. Second thing, 10 o'clock, right?  you know, like this is going to be the flow. Whenever a user locks in, uh, he basically, uh, you know, like he basically sees one of the roles that he allowed, he's allowed to see each rowan call, um, column is based on the color. Correct.  So Rowan Colum, he's allowed to see. So I already have business, you know, like table and I have all these fat tables. So you just say, so these 2 fact tables that you see here, it's something that I built for my, uh, you know, like, Example, I showed yesterday.  But this is how it'll exactly look like what Karthik also did, right? Because he's one time he was the same queries that I did. I bit.  So you can use this table as an example for pipeline and sell out by partner. But for the tables, for the other views, right? Ask Claude itself if there is all the keys that's required for the RLS, like this DPM thing.  Okay. I do not know if Karthik has included all these keys in those 3 other views. Selling sent through and sent out by mixed one.  Okay, okay. So for those 3 views, ask, check in the data, wherever he is picking the data from like, whether like it has all those keys. If it doesn't have he has to include those skis as well.  Okay, okay. I will try to go through this, yeah. Yeah, so money then, so yeah, that's it.  See, just think about it in an application perspective more than data. right now. So you are doing this, logging in. User has to have a security.  Column level, roll level, in each view. Correct, yeah. Howing isricted.  But then you have the data, security data. The security data, you have like all these key columns and then the colors. So how can you use this to restrict his access?  So that's the relationship that you're building. Got it. Okay, okay, okay.  Yeah. Yeah? I'm trying to get some idea about it.  Yeah. So, yeah. Uh, yeah, I will, with help of Claude, I'll try to figure out something, yeah.  Yeah, yeah, like, you use cloud is more than a use, like some more a opus extra or something. And please try to connect with Karthik because we need to get this stuff. Yeah, I try let me try to message him again today.  Like, I don't know, he has gone offline. I don't know what's happening. Yeah, correct.  Because we cannot do anything. I mean, I tried to like ask him for his sociality as well, but he has not replied for that also. Uh, yeah, let me try to message him again.  I'll tell you the group, right? percentage. After Okay, uh...  Also, if you have time, can we quickly go through the presentation? Yeah, yeah, sure. Like, okay, uh, It is like for Monday, Monday, yeah, correct.  Okay, so what, so I didn't receive any invite. When is the demo? Oh, I will, you did not receive any invite?  No, no. Okay, we'll send send the invite for everyone 12nd. Yeah.  When is the devo at what time on Monday? 30th. Yes.  Nope. So, target to say, what is this? Target or CPU?  Oh, that's UE. And I believe this is the one. Yeah.  Yeah, that it is. It's a decide review. Okay.  Yeah, you send it to everyone, yeah. Yeah, yeah. At 9 a.m. Okay.  I have the RFP meeting as well. Okay, that's fine. Yeah, send it to me.  Got it, got it, yeah. I will send it. And let me see.  I don't know if I can join this, but yeah, still send me. I think this is where we have to like demo the live app as well. Okay, yeah, okay, send it to me, fine.  Okay. Because I have a, I've been working on this. I need to focus on the RFP group.  We have a demo next Friday for RSP again. Okay, okay. So we need to demo this WS2, is it?  W is correct, yeah. Okay, uh, UAT kickoff. Send it to everyone.  Yeah, send it in the group, actually. Yeah, like, like, everyone in the sense, like, everyone make Tanish, on their hands. Oh okay, okay.  They would have got... homepage, consider the plan book, okay, next. an introduction. So, uh, Ethan has a review of this as well, right? Yeah, he has reviewed it.  Lewis has also reviewed, but he has to give some like extra info if he if he feels like any changes needs to be done or something. Okay. Okay.  I don't know who's going to have, probably. I believe Karthik or Demodis. Okay.  I'm not sure again. I think it is 45 minutes, so I think like 1st 10 minutes will be about the presentation and Domaining 35 minutes will be about the app. Okay, next.  So this is the one that Lin had provided. So I've just like changed the design of the flow and then created one. Okay.  And then 3 rules, admissive, seriously. So so you be ready as well. Yeah, yeah, for WS2 demo, right?  So, uh, if it's required, uh, it should be like you should also be able to like take it up like this, they're moving the tool, right? Like all these things, like 3 rolls, you know, like how you can create a role, how on what updation happens and everything. And there was a fewer perspective.  Okay, okay. Because... Okay, yeah, fine.  We can take care of that. I think it should work. Okay.  What changes from earlier, like sip, uh, management as well? Okay, that's one thing. I'll go through this properly because I have a lot.  There's 2 more. No, no, just 2 more slides, then we are done. So, no, no, I think I believe I need to go through like every single slide, right?  So in detail. Okay, okay, okay. So I believe like the 1st 15 slides are what we need to consider for the presentation, and then it is like the training material afterwards.  So I, that we can change later on. But if you can go through the 1st 15 slides, then that would be great. Yeah.  Okay. Yeah, sounds good. Okay.  Thanks. Yeah, you're welcome with DPM thing. I think it's it looks right, nice.  We'll have to see how we can close it up the final gap, right? Got it. Turning it in book application and restricting the user is based on their access.  As well, that's the final chunk. Do you know how can I validate this? Like if every information is, like, I have, like, validated this?  So, what game you are an app, right? application. Okay.  So you can you can ask law. No, if I'm missing out on any user or anything, I'm mentioning like that. If the user is not there, before they can't see anything, right?  That's the application setting. Basically, that's how application will be. So we don't have to worry about it.  Okay. So only when a user logs in and when he has access your roles like this, you'll be allowed to. There's on his homes for their roles.  Okay, okay, okay, sure. So, so, yeah. And so validating this, right?  If this is working correctly, what you can do is there are 3 existing views, right, already? So Thai applying this DPM on those 3 views. Okay, okay. locally.  Like, like, you can just ask Claude that you already have an application that is connected to the ratabase with these 3 views. Okay. And you need to apply this DPM thing on those 3 views and host it locally to check if it's working.  Okay. And how are you going to say, you need to impersonate someone else, some other ATA because you are going to be that point, right? You'll be able to see everything.  So, you can ask Slot to also build like a, uh, you know, like a small US tab on the top, like how I did the other day. Okay. But I can sell like some user, impersonate them to see their view.  So that you can see whether it's getting masked or not, rose and columns. Understand. Okay.  Got it. Got it. Okay.  And just... Yeah. So I've also created a table for it and also mentioned Kartik about this table.  So just in case, if you wanna, like, if we wanna, like, use it, then we can it's in the sales planning tablet too. Okay, okay. Yeah.  Fine. All right. And, uh, is there a link working or something?  Yeah, it should work, yeah. Because it, I'm unable to see anything. Oh, yeah.  Probably you don't have the role access? Yeah, probably admin rolling, yes. So how do I get the access then?  Wait, let me see if I can add you. Wait. User settings.  Need to log in. All right, uh, one sec. I need to give you a role, right, yes, right?  No, to make. We were not there any to have a user. So your names, what's your email?  Uh, EMD. It is R-C-H-I-N-I-W-A. Yeah. at amd.com. RCHINIWA, that's it.  WA, correct? at amd.com. Try the fishing now.  Do a hard refresh, control shift or... Uh, go go to the right on top. Your your user team.  Yes, I know. Why is it picking up your AMD event? Your full email.  Can you send me that? It's picking up this entire thing. Okay, try now.  Refresh control shift time. Okay, no, it's working. Okay, great, yeah, yeah, just look at this.  So we also need to see how, you know, like since the login is taking the entire email, I don't know if it's going to return the NDAD, but yeah, that's for the Karthik said. But yeah, you just see how we can, you know, like do this DPM thing. Exactly, I think.  Okay. Yeah, sure. Try, try hosting it and see like check if everything is working as intended.  Okay, okay. So when I'm when I'm running the application locally, so it is asking me like, do you want me to, like the clot is asking, do you want me to take the data from? You know, fabric or just host it locally without.  Read what you permission, yes. read on the permission. Okay. I mean, yeah, if something needs to be written, tell, tell us that, like, you know, like nothing should be affected in the existing one.  Okay. Right, right? And something that's not, you know, like being used.  Got it. Okay, okay. Yeah, understand.  Oh yeah, you try to host this and check, like, into it. Because, uh, can it be done before tomorrow afternoon? Oh, yeah, I will check it.  Yeah, sure. Like one or 2 p.m. in the afternoon. Got it.  Okay. Yeah, like, like at least the course and we, so that we can check, right? something is going wrong or not.  Okay, okay. Once, yeah, once that's done, it's gonna work. We can, you know, like, we just need to get it done before tomorrow, afternoon or evening at max.  So only then Karthik can plug this in. I understand. yeah. Sure.  Yep, okay, yeah. Sounds good. Okay. bye. 
 
 
 
 
+Summary of this call (short and simple)
 
-2)
-We have these 3 layers for access and visibility. First one is the DPM. So DPM is global.  It's going to be that across all the, all the, uh, sip views that we have, right? sell in, sell out, sell out, mixed value, or whatever views that we have, right? It's across all the views.  Second thing is, this sales hierarchy that I created now. So that's applicable only for the pipeline and sellout. Target.  Only for these 2 views. Third thing is, uh... Yeah, the ciprol, super roll configuration.  So that is that is something we are still creating, right? That will be applied. That is also global.  You can manage who access what. So for the DPM, what we need to look at is. So he showed all the tables, right, right now?  Basically, in the semantic model. All the security tables. So each of those security tables will have the NTID column.  Correct, yeah. Which is a federation identifier column, with masks to the fat table. So from these security columns, what we know is it has dimensions, value chain, and other things.  Basically, it tells us what, even the colors, right? basically tells it what a user can see. And user can't see.  So just the distinction between those 2 things. Okay. So we can derive that from these tables.  Now, how are we going to make use of this DPM that is already there? All these relationships that are already there in the semantic model. So we basically need to build like a table for our application. for this DPM layer as well.  That's what I think. Okay. So, yeah, you can research about it how we are going to make use of it.  I don't know. I'll have to take a look at the data, but you take ownership of the task and like do something. Try to get it done as soon as possible because we don't have time.  So we need to create a table, right? Like, what manages? It doesn't, it doesn't mean like you have to create a table only.  There can be multiple ways. You can even make use of the semantic model if it's possible. But I don't know, like, what we have, we are supposed to do.  So that's why I'm telling you to do some research and like try to understand what we can do. First, understand the task, like basically, what needs to be done, you know, why do we need this DPM in the application? and how it is going to affect the application, right?  And then understand. Okay, this is, if you get enough understanding about what a DPM is, then it'll go into that data. They'll know where to look in for the data.  And then you'll know how you can, you know, make use of the data for the application. So going that path. Okay, okay.  So I do not know if we have, if we want to create a table or anything like that. Just do some research, see how we have to use that GPM to the application. That all.  And that's what Karthik has mentioned, I guess. in the group. Yeah. Okay.  I'll just go through all of the 70 water and see what we can do in our application. All day, sounds good. Yeah, okay, sure.  Okay. Bye-bye.
+1. Your DPM table looks right
 
+You built a table with each NTID and its security values (colors, megaregion, value chain, VP2 and so on), based on the semantic model. Your teammate said it looks right.
+The last gap: use it in the app so each user is restricted to what they’re allowed to see.
 
+2. How to apply it: match on keys
 
+Fact tables don’t have an NTID column. Each row is a record with keys: KEY_VALUECHAIN, KEY_MEASURE, KEY_GEOGRAPHY, KEY_PRODUCTGROUP, KEY_GOTOMARKET, KEY_SEGMENT.
+So: user signs in → get their NTID → get their allowed values from your table → join to the fact table on those keys → show only matching rows.
+Rows are filtered by the dimension values. Columns (units, dollars) are hidden by the colors.
+A user who isn’t in the table sees nothing.
 
+3. Check that the views have the keys
 
-3)
-This was a working session between you and someone from the team that built the existing Sales Planning semantic model. The goal was to agree on how to control who sees what data in the SIP tool. That has two layers: the SFDC sales hierarchy and DPM.
+Pipeline and sell-out by partner: your teammate’s tables already have all the DPM keys. Use them as the example.
+Sell-in, sell-through and sell-out (mixed valuation), Karthik’s 3 views: check whether they have all the DPM keys. If not, Karthik has to add them.
 
-1. What the client wants
+4. Test it locally
 
-From that day’s client call, the team understood that access should follow the sales team hierarchy, not individual accounts or users. A person sees their own data plus the data of everyone who reports to them.
+Apply DPM to the 3 existing views in a local copy of the app.
+Add an impersonation dropdown at the top, like your teammate built before, so you can view the app as another user and check that rows and columns are hidden.
+Use read-only access to Fabric. Don’t change anything in the existing app.
+Deadline: the next day by early afternoon (1–2 PM), evening at the latest, so Karthik can plug it in.
 
-2. Layer 1: Sales hierarchy (SFDC)
+5. Login detail
 
-Your approach, which you explained and they confirmed:
+Sign-in returns the full email. Check whether that matches the NTID format in your table.
+You were given access to the app (RCHINIWA@amd.com).
 
-Start with the target data, not the SFDC user table.
-Take the account ID from the target fact table.
-Match it to the SFDC account live table to find the account’s assigned owner.
-Walk up from that owner through the management chain (manager, then manager’s manager, and so on).
-Match the signed-in user’s NTID to that chain to decide what they can see.
+6. Other items
 
-What their team built (the same idea):
+Karthik is offline. Keep trying to reach him, since the DPM work depends on him.
+Demo: Monday, Nov 30, 9 AM (WS2 SIP review / UAT kickoff), 45 minutes: about 10 minutes of slides, then about 35 minutes of the live app.
+Review the first 15 slides (the rest is training material).
+Be ready to demo the 3 roles (Admin, SIP Planner, Sales Management) and how roles are created, if needed.
+Your teammate also made a table in the Sales Planning lakehouse and told Karthik about it.
 
-An owner hierarchy table that flattens the SFDC user table, using the federation ID (user name), user ID and manager ID.
-They looped through about 8 levels of manager links.
-Their example:
-Alice is an account owner, so she sees only her data.
-Bob is Alice’s manager, so he sees his data plus Alice’s.
-Diana is above both, so she sees everyone’s.
-The user table query uses is_active and a “current” flag. They hadn’t used one of the filters you used (probably the “standard” user type) and said to confirm it with Lynn.
+Your to-do list:
 
-The join problem they warned you about:
-
-When they joined on account ID alone, the Power BI validation report showed many blanks and mismatches.
-So they made a composite key: account ID + account owner ID. Lynn suggested this to them.
-That table is called SFDC account live composite. It’s just the account live table with that one extra column. It’s in Sales Planning Model V3.
-Their advice: try account ID on its own first. If you see blanks, use the composite key, and get the numbers validated by Lynn.
-
-What you agreed:
-
-Use one table, SFDC account live composite, as the shared account lookup for both target types:
-Pipeline target: join on account ID (or the composite key).
-Sell-out target by partner: join key partner SFDC ID to the account ID.
-Then join the account owner to the flattened owner hierarchy and match on the signed-in user.
-The pipeline fact table you’re using is pipeline blend data final.
-Most of your SQL matches what they built.
-3. Layer 2: DPM (data permission management)
-
-How it works in their semantic model:
-
-There’s a set of security tables: VP2 (go-to-market / customer), mega region, value chain, business unit, profit center, product group, and the color tables.
-Each table lists an NTID next to the values that person may see. Example: your NTID next to “Apple” means you see only the Apple customer.
-A role in the model uses the DAX rule NTID = USERPRINCIPALNAME(). The signed-in user’s ID filters the security tables, and those flow down to the fact tables.
-
-Value chain:
-
-The values are sell-in, sell-through and sell-out. A user might have “sell-in, sell-out” and see only those tables.
-
-Color measures (red, blue, green, purple and so on):
-
-Each color controls a specific measure, either units or dollars, in a fact table.
-Example: if your name is in the Red bridge table, you can see sell-out dollars.
-They didn’t join the color tables to the fact tables directly, because that cancelled out the other security filters. Instead they built measures that check whether the user is in the right color table. They said this is specific to semantic models, and you probably won’t hit it in the app.
-
-Background on why it took a while: Lynn first mentioned only the value chain and colors. Mega region, VP2 and product group came up later, during data validation.
-
-What this means for you:
-
-From the client call, Edwin doesn’t want this logic rebuilt. He wants you to reuse the existing DPM tables.
-Your idea: build a layer in the app (one table, or separate ones) that lists each user with their allowed values, value chain and colors.
-They agreed to send a query that combines all the security tables per NTID, as a reference and for validation. Their first version came back with “no data”. They said the query itself was wrong and they’ll send a corrected one.
-4. Other points
-TCP (top customer): the TCP key and customer name are in Dim Customer.
-Access: you’d been added as a member. They have admin and offered you contributor or admin access. You’re working from the data locally for now.
-Ontology: you couldn’t create an ontology item on Thursday. It may be turned off or limited to certain people. They suggested asking Nithyapriyan.
-Deadlines mentioned: WS2 has to be finished by Monday. The combined UI is due on the 18th, as stated in the call.
-They’re on leave the next two days but said you can reach them by phone.
-5. Next steps
-For you:
-Write up the approach for bringing the DPM layer into the app, plus your own research on it.
-Validate the account join (account ID alone vs. the composite key), and confirm it with Lynn if there are gaps.
-For them: send the corrected DPM query.
-Agreed result: access to data = SIP role configuration + sales hierarchy + DPM. In their words: “We just need to add these 2 layers along with the SIP role, for the data access.”
-
-
-
-
-
-
-4)What was said in this call
-
-Your teammate set out the three access layers and gave you the DPM task.
-
-Layer	Applies to	Status
-1. DPM	All SIP views: sell-in, sell-through, sell-out, mixed valuation and any others	Already exists in the semantic model as security tables
-2. Sales hierarchy (SFDC)	Only the pipeline and sell-out target views	Your teammate just built it
-3. SIP role configuration	All views (decides who can access what)	Still being built
-
-What they said about DPM:
-
-Each security table in the semantic model has an NTID column (the federation identifier) that connects to the fact tables.
-These tables hold the dimensions, value chain and colors, so they tell you what a user can and can’t see.
-The open question is how to use the existing DPM, with all the relationships already in the semantic model, inside your app.
-Their first thought: build a table for the app’s DPM layer. They also said that’s not the only option, and using the semantic model directly is fine if it works.
-
-Your task, which you own:
-
-Understand why the app needs DPM and how it affects the app.
-Then work out where the data is.
-Then decide how to use it in the app: a new table, the semantic model, or another way.
-Do it quickly, because time is short. Karthik also mentioned this in the group.
-To get your research started (my suggestions, not from the call)
-
-Why the app needs DPM:
-The semantic model only filters data inside Power BI. Your app reads data and writes it back through its own backend, so the semantic model’s rules don’t protect it. The app has to apply the same rules itself. Otherwise a user could see data in the app that DPM would hide.
-
-Three ways you could do it:
-
-Option	How it works	Pros	Cons
-A. Flat permissions table	Combine all the security tables into one table: NTID, dimension, allowed value (plus value chain and colors). On each request, the app filters its queries by the signed-in user’s NTID	Simple and fast. Works with write-back	You copy the DPM logic, so it has to stay in sync with the source tables
-B. Query the semantic model as the user	The app sends DAX queries to the semantic model through the XMLA endpoint, impersonating the user (EffectiveUserName = NTID), so the existing security rules apply	Reuses DPM exactly, which matches Edwin’s “don’t rebuild” ask	Needs Premium/Fabric capacity, XMLA access and service principal permissions. Write-back still goes elsewhere
-C. Security rules in the SQL database	Set up row-level security in Fabric SQL / the lakehouse SQL endpoint, based on the same security tables	Enforced at the data layer	More setup. Not every Fabric item supports it the same way
-
-Things to check first:
-
- List every security table (VP2, mega region, value chain, business unit, profit center, product group, the colors) and which fact column each one filters.
- Find out whether the security tables live in the lakehouse or Snowflake, or only inside the semantic model.
- Ask what Edwin’s “don’t rebuild” really means: is reading the same tables enough (Option A), or does he want the semantic model itself used (Option B)?
- Check how the colors map to measures. Each color table is a units-or-dollars rule per fact table.
- Use the combined per-NTID query your other contact is sending to validate whatever you build.
-
-Option A is usually the quickest to build with this little time left. I can help you design the table, or write up the approach for Karthik.
-
-
-
-5) Redirect the sign in, in the back end, to this, uh, quarter of a client, it is, this client, it's, Yeah, client ID and client secret. The back in, you are into it, for the sign in. And in terms of certificates and client secrets, we need to add that in the app registration.  Yeah. That's all, that's it. That's the only thing that we have to do.  We don't, we we don't have to add an identity provider or anything. Very saving this identity provided. Yes.  Another thing, can you tell me where did you do it? Uh, I did not do it, but no, Jagdish was asking like he wanted to see something so that is what we were checking in. Okay, like, I just want to know where he, like, where was the identity you were like, like, are you doing it for the app registration or are it something else?  I think he was doing it for the EnterIDA app registration. Okay, so, okay, whether he's using hand applications, or andra, our app registrations. And sorry, anthroplace applications are, uh, average registration.  That's my question. Uh, I'm not sure if it, but he has sent me some steps uh, to follow. Maybe I can forward it to you.  Okay. No, he's not from this project. Oh okay.  I'll send it to you, sir. Because I do not, not sure if I sure think so. See, uh, for entrasignment, I was just trying to, I don't think what I can do is, what I can do is, say.  Give him the RFC backing. Like, from that, we can check and implement that in the same plan, right? How that RFE is back in working, duplicated same.  Yeah, that's all we like we have to do literally. I'll, I'll just put it all in the group now, for entras signing, we don't need it. We already have the app registration provision.  We are reusing the same The same one that RFP uses, uh, We might just have to replicate the authentication back in, That's being done. Over there. Uh, so in terms of, uh, earthquake, like, uh, one question.  How you are identifying a user? Within your application. That's a question.  To be honest, I am not sure if it troubled, like, uh, Let's say, like, okay, uh, okay, let's say you are providing you are refining in through uh, Microsoft, right? Okay? Microsoft will have some information.  So it gives you your under ID. It gives your mail ID, your name, that will be returned to you, and your application has to get that and based on information, you have to allow users into the application rate. So it has given some values.  You have to check it in your application, whether this person can use a term, right? Huh? So in our application, we are using the mail ID.  Male ID. Okay? The Andra will return male ID. will validate with the nar database.  So what does it going do you going? what are you going to? Robert, what did you add in the app registration?  Just the secret and then the certificate that we generated over. That's the secret and yeah, nothing secret and locally generated certificate. Right, yeah.  And then uh, app registration, we are adding these 2 Do we have to add it in the keyboard as well? Yeah, showing to have the, you need the certificate to be added in the keyword. It can't be scrolling.  So we are using keyword as well to store it, right? Yeah, not locally or anything validating. No, no, no, no.  No, no, no. Okay. In terms of app registration, You need to have it.  Same locally generated certificate. Yeah. Yeah, I had it basically. okay.  So, you locally generated certificate. So for Andras Indian, we don't need it. We already have an app registration provision.  We're reusing the same one that RF uses. We may just have to replicate the authentication back in, that's all. That's being done over there.  Uh, in terms of our registration, client secret, and locally generated certificate to be added. Was your keyboard, same location? Okay.  So we are just redirecting it. Let them figure it out. I think they'll figure it out.  Yeah. If they look at the back end. Yeah.  That's fine. I don't know how they provisioned it in production 1st of all. No, okay, we would have had a...  We would be fighting, yeah, yeah, in Posig, yes. That's fine. That's a good thing.  Okay, Ruthwick, what we can do is... I'll send you the back end code. Like the entire RFP code, right?  So figure out how that authentication, entrasign, and redirection out, like what, what exactly is in the, the background? I also like, oh, you can just put it into the glad and ask, what are the things that Andra is being used in the back end and what how they are mapping it to the table or something? So if you need, if you are using any other things to identify the user, add it in the app registration. to give it as a response.  Okay. Let's say if you're using, what, let's say, let's say if you're using a pro and, what to say, like you are, you are designation as your identification, add it in the token. I hope you can, you can have it in the average, you can add it as an additional permission.  Okay, okay. I'll check it. Yeah.  Yeah, sure. Okay. Is there anything else?  Uh, one sec. That's one thing. Okay, uh, app registration, yeah, figure it out.  Have it ready for them, right? Because they can just integrate it quickly once it's ready. Second thing is, uh, Check the DPM DPM, how we can use it.  Are you working on? Yeah, yeah. So I'm 1st trying to like finish this training material thing, like the new instructions that I've given.  So once I'm done with that, then I'll start working on the DPM part. Because DPM is... Yeah, yeah.  Crucial. Crucial, yeah, yeah. So, yeah, I will try to finish this like in 30 or one hour or something.  Then, uh, started with DPM part. We need to get that right, because see, like data is the crucial part, right? Correct, yeah, yeah.  Building an application is, it doesn't make any sense if you don't have the right data to integrate it with. So what they have built, the WS2 team, we should have known it one week in advance through you, basically, because you are working on it from the beginning, like the entire sales scanning project. But I was on the...  Okay, yeah. See WS1 or WS2 doesn't matter. You, you are the bridge.  Between the new team and and the old data team, right? So you would know you would know who is working on what, whether it's WS1 or WS2. So, Lin doesn't have to come and say like, you know, you have to enable all these DPM on all the fields or the rows. that we have.  You should you should be knowing it in advance because you are there in all the calls previously. There are also like, you know, uh, Attending all the meetings and you have the access to the world-space data aspect. So, just that, like, if you would have let us know earlier, we would have worked on it much earlier itself.  Yep. So yeah, I'll get try to get as much as information about the TV import and send it to her. See, getting the information is not gonna work.  We need to get implemented. So what are we going to do to implement it to the application? That information, I can also like get, see, like I can go search all the tables, I can check the columns, fields.  I can I can put it in the claw. I can understand what's happening and everything. But how are we going to use the application?  That's that's the question. Whether we have to build a table, If we build a table, will we be able to replicate all the logics that are being applied? Or if you don't want to go through that path, Can we use the semantic model directly, somehow, through an ATA or something?  Or if you can write like a, I don't know, like a query or even a script to just get the data, underlying data through the semantic model. And load it in the application. So you need to think about the approach, solutioning.  So understand the problem. Like, do you get like what exactly we are trying to do with DPM? Yeah.  Yeah, so if you get it, you can understand what you have to do, like, uh, in terms of data, because we already have everything that is built, from what I can see and understand. Just how we are going to apply it. That's the question.  Okay, yeah. Yeah, figure they're out. We need a solution because, uh, this is very tight.  It's already Wednesday. Got it. You need to get it somewhere.  Yeah, I will prioritize that first. Okay, yeah. The main thing is like, we need to get it done, whether it's correct or wrong, 2nd thing, because we don't have time for data validation.  So get it done, somehow, like the DPM, how we are integrating it with our application. I am working on this other thing, other 2 tabs and everything, the query data valuation. So I need to get it done.  You focus on this thing. Broad. Yeah.  Okay. Yeah. Okay.  All right. So... Okay.  Yeah, thanks. Yeah, thanks, thanks. Thanks, thanks.  Bye.
-
-
-
-6)The DPM part of this call
-
-What your manager said:
-
-DPM is the top priority. Data is the crucial part, and the app is pointless without the right data behind it.
-He wants it built, not researched. He can find the tables and columns himself. The real question is how the app will use DPM.
-Three options he named:
-Build a table for the app, and check whether it can copy all the DPM logic.
-Use the semantic model directly, through an API or similar.
-Write a query or script that pulls the data through the semantic model and loads it into the app.
-What he’s expecting: understand the problem first, then come back with an approach and a solution. The DPM pieces are already built; what’s missing is how to apply them in the app.
-Speed over perfection: “get it done, whether it’s correct or wrong, second thing.” There’s no time for full data validation.
-Feedback for you: you’re the bridge between the old data team and the new team, so he expected you to raise DPM about a week earlier, before Lynn had to bring it up.
-Who’s doing what: you finish the training material (about 30–60 minutes), then focus only on DPM. He’s handling the other two tabs and the query data validation.
-
-
-
-7) DPM (Data Permission Management) – Full Context for the SIP / Sales Planning App
-
-Use this as background. Items marked [CONFIRMED] come from the semantic model definition (Sales_Planning_Mode_V3.tmdl) or from team calls. Items marked [TO VERIFY] are assumptions that still need checking against the lakehouse.
-
-1. Project context
-Client: AMD. Project: Sales Planning, with two workstreams:
-WS1: sales planning (forecast, optimizer, scenarios). It produces sell-through and sell-out targets.
-WS2 / SIP: Target-to-SIP quota planning and approval.
-A custom web app is being built: React UI, FastAPI backend, Entra ID sign-in. The data lives in Microsoft Fabric.
-The WS2 semantic model is Sales_Planning_Mode_V3. It runs in Direct Lake mode on the lakehouse Sales_Planning_WS2. It has 48 tables, 66 relationships and 19 measures.
-The DPM security tables live in the lakehouse. [CONFIRMED]
-Client guidance (Edwin): do not rebuild the DPM logic. Reuse the DPM tables that already exist.
-Deadline: very tight (this week). Getting DPM working in the app comes first; full data validation comes second.
-2. The three access layers in the app
-#	Layer	Applies to	What it controls	Status
-1	DPM (enterprise data governance)	All SIP views: sell-in, sell-through, sell-out, mixed valuation, GM, pipeline	Customer/GTM, region, product group/BU, value chain, units vs dollars	Exists in the semantic model as RLS. Needs to be brought into the app
-2	Sales hierarchy (SFDC)	Only the pipeline target and sell-out target by partner	Which accounts a user sees, based on their place in the sales org (owner → manager → manager's manager)	Built by a teammate
-3	SIP role configuration	All views	A finer SIP-specific filter (for example, show sell-in revenue but not quantity). Plans/roles such as A100, A150 and A200, set up by SIP planners	Being built in the app
-
-Rules from the client:
-
-If a user can see a row, they can edit it. There's no separate edit permission.
-DPM is not SIP-specific. It's AMD's enterprise governance tool. The SIP role configuration narrows it down further for SIP purposes.
-3. How DPM works (plain explanation)
-Each security table lists a user's NTID next to a VALUE they're allowed to see. Example: ntid = ruthvik → VALUE = Apple means the user sees only the Apple customer.
-At sign-in, the user's identity is matched against these tables. Matching rows decide what the user can see.
-Value chain controls which areas a user sees: sell-in, sell-through or sell-out. A user may have "Sell-in, Sell-out" and not sell-through.
-Color tables (Blue, Green, Red, Purple, Orange) control which measures are visible, mainly units vs dollars, per fact table.
-4. RLS definition in the semantic model [CONFIRMED]
-One role, ALL_USERS (read), with 26 AMD members.
-Row filter: [NTID_UPN] = USERPRINCIPALNAME(). It's applied to 10 tables:
-VW_DIM_SECURITY_VALUECHAIN
-VW_DIM_SECURITY_VP2
-VW_DIM_SECURITY_MEGAREGION
-VW_DIM_SECURITY_PRODUCTGROUP
-VW_DIM_SECURITY_MEASURES_BLUE
-VW_DIM_SECURITY_MEASURES_GREEN
-VW_DIM_SECURITY_MEASURES_RED
-VW_DIM_SECURITY_MEASURES_PURPLE
-VW_DIM_SECURITY_MEASURES_ORANGE
-owner_hierarchy (this is the sales hierarchy layer, not DPM)
-Columns: each security table has an NTID / UPN column (NTID_UPN) and a VALUE column. [CONFIRMED in the model. Exact lakehouse column names TO VERIFY.] One team member described the VP2 table as having "NTID, UPN, DIM and VALUE".
-Security table → bridge → data [CONFIRMED]
-
-Each security table connects to its own _BRIDGE table on VALUE. That relationship filters in both directions with security filtering on. The bridge then connects to the data:
-
-Security table	Bridge connects to	Controls
-VW_DIM_SECURITY_VALUECHAIN	Value-chain bridge ← KEY_VALUECHAIN on all 5 fact tables	Sell-in / sell-through / sell-out access
-VW_DIM_SECURITY_VP2	VP2 bridge ← VW_DIM_GOTOMARKET_GTM.SECURITYKEY	Customer / go-to-market (GTM)
-VW_DIM_SECURITY_MEGAREGION	Megaregion bridge → dim_megaregion	Region
-VW_DIM_SECURITY_PRODUCTGROUP	Product-group bridge ← VW_DIM_PRODUCT_GROUP_ORG.KEY_PRODUCTGROUPORG	Product group / business unit / profit center
-
-[TO VERIFY] The bridge table names and columns. It's also unclear whether a bridge expands one VALUE into several data keys (for example a wildcard or "ALL" value). If it does, the app must join through the bridge rather than using the raw VALUE.
-
-Color (measure) security [CONFIRMED]
-Color table	Controls
-BLUE	Sell-in units
-GREEN	Sell-in dollars
-RED	Sell-in cost, sell-through, sell-out, GM
-PURPLE	Pipeline units
-ORANGE	Pipeline dollars
-The relationships from the color bridges to the fact tables are inactive. They're inactive because active links cancelled out the other security filters.
-Measures apply them with TREATAS(VALUES(<color bridge>[VALUE]), <fact>[KEY_MEASURE_x]).
-Example given in a call: if your NTID is in the Red bridge, you can see sell-out dollars.
-5. Fact tables and their security keys [CONFIRMED]
-Fact table	Contents	DPM-related joins
-sell_in_final	Sell-in targets: TOTAL_QTY, TOTAL_AMT, TOTALCOST	KEY_VALUECHAIN → value-chain bridge; KEY_GOTOMARKET → GTM; KEY_PRODUCTGROUPORG → product group org; KEY_GEOGRAPHY → territory_key_dist.SALES_VP_TERRITORY_KEY; KEY_CUSTOMER_TOPENDPARENT → customer; KEY_MEASURE_UNITS/DOLLAR/COST → BLUE/GREEN/RED bridges (inactive)
-vw_mixvaluation_targets_mapped	Sell-through mix-valuation targets (consumption/POS/pipeline units and $)	KEY_VALUECHAIN → value-chain bridge; KEY_GOTOMARKET → GTM.CODE; KEY_PRODUCTGROUPORG; KEY_GEOGRAPHY_MNC → VW_DIM_GEOGRAPHY.GEO_KEY; KEY_CUSTOMER_TOPENDPARENT; KEY_MEASURE_UNITS → RED bridge (inactive)
-sellout_union_partner_mapped	Sell-out: Total_Units, $, $/U	Key_Value_Chain → value-chain bridge; MegaRegion → dim_megaregion; SubRegion; Business_Unit → dim_business_unit; Customer_mapped → dim_customer_join_lookup; PARTNER_ID → bridge_partner; KEY_PARTNER_SFDC_ID → VW_SFDC_DIM_ACCOUNT_LIVE.ACCOUNT_ID and → sfdc_owner_accounts_composite.ACCOUNT_ID; Key_Measure → RED bridge (inactive)
-gross_margin_union	Rev_M, GP_ M, GM_%	Value_Chain → value-chain bridge; Segment → dim_business_unit; CODE → GTM.CODE; KEY_GOTOMARKET_NUM → VW_DIM_CUSTOMER.CUSTOMER_NUMBER
-pipeline_data_final	Account-target pipeline units/$	KEY_VALUECHAIN → value-chain bridge; KEY_GOTOMARKET → GTM; KEY_PRODUCTGROUPORG; GEO_KEY → VW_DIM_GEOGRAPHY; KEY_CUSTOMER_TOPENDPARENT → customer; COMPOSITE_KEY → sfdc_account_live_composite; OWNER_COMPOSITE_KEY → sfdc_owner_accounts_composite; KEY_MEASURE_UNITS/DOLLAR → PURPLE/ORANGE bridges (inactive)
-Dimension links that matter for DPM [CONFIRMED]
-VW_DIM_GEOGRAPHY.MEGAREGION → dim_megaregion. This is how region security reaches facts that join on geography.
-VW_DIM_GEOGRAPHY.SUBREGION → dim_subregion_lookup
-VW_DIM_GEOGRAPHY.SALES_VP_TERRITORY_KEY ↔ territory_key_dist (both directions)
-VW_DIM_PRODUCT_GROUP_ORG.BUSINESS_UNIT ↔ dim_business_unit (both directions)
-VW_DIM_GOTOMARKET_GTM.CUSTOMERGROUP_LEVEL2_CUST2 ↔ dim_customer_join_lookup (both directions)
-VW_DIM_GOTOMARKET_GTM.SECURITYKEY ← VP2 bridge
-TCP (top customer) key and customer name are in Dim Customer (VW_DIM_CUSTOMER).
-6. Sales hierarchy layer (SFDC). Pipeline and sell-out by partner only
-Source: the SFDC (Salesforce) user table, flattened into owner_hierarchy using the federation ID (user name), user ID and manager ID, looped through about 8 levels of manager links.
-Example: Alice (account owner) sees only her accounts. Bob (Alice's manager) sees his and Alice's. Diana (above both) sees everyone's.
-Chain in the model: owner_hierarchy.OWNER_USER_ID ↔ owner_bridge (both directions, security) ← sfdc_owner_accounts_composite.ACCOUNT_OWNER. Sell-out and pipeline link to sfdc_owner_accounts_composite.
-Shared account lookup: SFDC_ACCOUNT_LIVE_COMPOSITE. This is the SFDC account live table plus one extra composite key = ACCOUNT_ID + ACCOUNT_OWNER_ID.
-Pipeline joins on the account ID or the composite key.
-Sell-out by partner joins KEY_PARTNER_SFDC_ID → account ID.
-Known issue: joining pipeline on ACCOUNT_ID alone showed blanks and mismatches in Power BI validation. The composite key (account ID + account owner ID), suggested by Lynn, fixed it. Validate with Lynn if you use a different join.
-User table filters seen: is_active, current flag, possibly user type = "Standard" [TO VERIFY with Lynn].
-7. App sign-in (Entra) [CONFIRMED from calls]
-Reuse the existing RFP app registration for Entra sign-in. Don't create a new identity provider.
-Add the client secret and a locally generated certificate to the app registration, and store the certificate in Key Vault.
-Copy the RFP backend authentication code.
-Entra returns the user's object ID, email and name. The app currently identifies users by email.
-If another claim is needed (for example the NTID), add it to the token as an optional claim in the app registration.
-The DPM tables use NTID/UPN. Confirm that the identity Entra returns matches NTID_UPN exactly (format, case, domain). [TO VERIFY]
-8. Proposed approach for the app
-
-Main plan: a flat DPM permission table in the lakehouse. The backend filters every query with it.
-
-Build app_dpm_user_access by unioning the 9 DPM security tables (owner_hierarchy is handled separately as layer 2):
-sql
-CREATE OR REPLACE TABLE app_dpm_user_access AS
-SELECT LOWER(NTID_UPN) AS ntid, 'VALUECHAIN' AS dim, VALUE AS allowed_value FROM VW_DIM_SECURITY_VALUECHAIN
-UNION ALL SELECT LOWER(NTID_UPN), 'VP2',          VALUE FROM VW_DIM_SECURITY_VP2
-UNION ALL SELECT LOWER(NTID_UPN), 'MEGAREGION',   VALUE FROM VW_DIM_SECURITY_MEGAREGION
-UNION ALL SELECT LOWER(NTID_UPN), 'PRODUCTGROUP', VALUE FROM VW_DIM_SECURITY_PRODUCTGROUP
-UNION ALL SELECT LOWER(NTID_UPN), 'BLUE',   VALUE FROM VW_DIM_SECURITY_MEASURES_BLUE
-UNION ALL SELECT LOWER(NTID_UPN), 'GREEN',  VALUE FROM VW_DIM_SECURITY_MEASURES_GREEN
-UNION ALL SELECT LOWER(NTID_UPN), 'RED',    VALUE FROM VW_DIM_SECURITY_MEASURES_RED
-UNION ALL SELECT LOWER(NTID_UPN), 'PURPLE', VALUE FROM VW_DIM_SECURITY_MEASURES_PURPLE
-UNION ALL SELECT LOWER(NTID_UPN), 'ORANGE', VALUE FROM VW_DIM_SECURITY_MEASURES_ORANGE;
-
-If the bridges expand values, join each security table through its _BRIDGE so the table stores the actual data keys.
-
-At sign-in: load the user's rows once and cache them for the session.
-On every data query: add WHERE filters for value chain (KEY_VALUECHAIN), customer (GTM SECURITYKEY), product group (KEY_PRODUCTGROUPORG) and region (geography → megaregion).
-Measure masking: hide units, dollars or cost columns based on the color rows (see the table in section 4).
-On top of that, apply layer 2 (sales hierarchy, pipeline and sell-out only) and layer 3 (SIP role configuration, all views).
-Refresh the flat table whenever the source security tables refresh.
-
-Fallback: use the semantic model directly. The Power BI REST API executeQueries call supports impersonatedUserName, so DAX runs under the model's own RLS. This reuses DPM exactly. Check two things: whether the service principal is allowed to impersonate on a dataset with RLS, and whether it's fast enough. Write-back would still go to the database.
-
-Manager's three options (from the call): (1) build a table and check it can copy all the logic, (2) use the semantic model directly through an API, (3) a query/script that pulls data through the semantic model into the app.
-
-
-
-from pyspark.sql import functions as F
-from functools import reduce
-
-# Security table name -> type label
-security_tables = {
-    "VW_DIM_SECURITY_VALUECHAIN":      "VALUECHAIN",
-    "VW_DIM_SECURITY_VP2":             "VP2",
-    "VW_DIM_SECURITY_MEGAREGION":      "MEGAREGION",
-    "VW_DIM_SECURITY_PRODUCTGROUP":    "PRODUCTGROUP",
-    "VW_DIM_SECURITY_MEASURES_BLUE":   "BLUE",
-    "VW_DIM_SECURITY_MEASURES_GREEN":  "GREEN",
-    "VW_DIM_SECURITY_MEASURES_RED":    "RED",
-    "VW_DIM_SECURITY_MEASURES_PURPLE": "PURPLE",
-    "VW_DIM_SECURITY_MEASURES_ORANGE": "ORANGE",
-}
-
-NTID_COL  = "NTID_UPN"   # change if the lakehouse column name is different
-VALUE_COL = "VALUE"
-
-dfs = []
-for table_name, sec_type in security_tables.items():
-    df = spark.read.table(table_name)
-
-    # Stop early if a column name doesn't match
-    missing = [c for c in (NTID_COL, VALUE_COL) if c not in df.columns]
-    if missing:
-        raise ValueError(f"{table_name} is missing {missing}. Columns found: {df.columns}")
-
-    dfs.append(
-        df.select(
-            F.lower(F.trim(F.col(NTID_COL))).alias("ntid"),
-            F.lit(sec_type).alias("security_type"),
-            F.trim(F.col(VALUE_COL).cast("string")).alias("allowed_value"),
-            F.lit(table_name).alias("source_table"),
-        )
-    )
-
-# Combine all 9, remove blanks and duplicates
-dpm_access = (
-    reduce(lambda a, b: a.unionByName(b), dfs)
-    .filter(F.col("ntid").isNotNull() & (F.col("ntid") != ""))
-    .filter(F.col("allowed_value").isNotNull() & (F.col("allowed_value") != ""))
-    .dropDuplicates(["ntid", "security_type", "allowed_value"])
-    .withColumn("load_ts", F.current_timestamp())
-)
-
-# Save as a Delta table in the lakehouse
-(dpm_access.write
-    .mode("overwrite")
-    .option("overwriteSchema", "true")
-    .format("delta")
-    .saveAsTable("app_dpm_user_access"))
-
-print("Rows written:", dpm_access.count())
-
-Quick check (run in the next cell):
-
-python
-t = spark.read.table("app_dpm_user_access")
-
-# Row count per type
-t.groupBy("security_type").count().orderBy("security_type").show()
-
-# One user's access (put a real NTID / email here)
-t.filter(F.col("ntid") == "someone@amd.com").orderBy("security_type").show(100, False)
-
-Notes:
-
-If a table’s columns aren’t NTID_UPN and VALUE, the code stops and lists the columns it found. Fix the two names at the top and run it again.
-NTIDs are lowercased, so the app should lowercase the signed-in user’s ID before matching.
-Run this notebook again, or schedule it, whenever the DPM source tables refresh, so the app stays in sync.
-
-
-
-
-
-
-
-
-
-
-
-1. Sell-Out with partner hierarchy: a query with amounts
-
-The query you sent yesterday only gives the hierarchy. Karthik needs the numbers joined to it.
-One row should carry:
-the DPM (security) columns
-mega-region → manager → seller → partner
-quarter / calendar link
-units and $
-The data is in the sell-out fact table.
-
-2. Pipeline: the same kind of query
-
-Source: the pipeline fact table (probably pipeline_data_final; confirm).
-Columns: the same hierarchy, quarter, DPM columns, plus units and $.
-
-3. Sell-Out Mix-Val: a query for the new tab
-
-Lynn asked for a separate tab: “Sell-Out (mix valuation)”, from the mix-valuation fact table.
-Level: it should look like the Sell-In and Sell-Through views, at CUST2 level, with no partner level. This still needs Lynn to confirm.
-So there will be 2 sell-out views:
-Normal sell-out: partner hierarchy
-Mix-val sell-out: CUST2 level
-
-
-
-
-
-/* -------------------------------------------------------------------------------------
-   PEOPLE — current, internal users.
-   FEDERATIONIDENTIFIER is the NTID the app signs in with (<ntid>@amd.com). It is NOT the
-   mail address: matching on EMAIL resolves 8 of 10,059 people, FEDERATIONIDENTIFIER 1,132.
-   ------------------------------------------------------------------------------------- */
-WITH people AS (
-    SELECT u.USER_ID,
-           u.NAME,
-           u.TITLE,
-           u.MANAGERID,
-           u.ISACTIVE,
-           LOWER(u.FEDERATIONIDENTIFIER) + '@amd.com'   AS upn
-    FROM   BMS_DATA.DIMS.VW_SFDC_DIM_USER AS u
-    WHERE  u.CURRENT_FLAG = 1
-      AND  u.USERTYPE     = 'Standard'
-),
- 
-/* MANAGEMENT ROLL-UP — each person, plus every person beneath them.
-   Recursive walk down MANAGERID. This is the roll-up Edwin described: a manager gets
-   their reports' accounts, level by level. */
-chain AS (
-    SELECT  m.USER_ID AS manager_id, m.USER_ID AS covered_user_id, 0 AS depth
-    FROM    people AS m
-    UNION ALL
-    SELECT  c.manager_id, r.USER_ID, c.depth + 1
-    FROM    chain  AS c
-    JOIN    people AS r
-              ON LEFT(r.MANAGERID, 15) = LEFT(c.covered_user_id, 15)
-    WHERE   c.depth < 10                      -- guard against a cycle in MANAGERID
-)
- 
-/* =====================================================================================
-   1) PIPELINE TARGET
-   Fact:    Sales_Planning_WS2.dbo.pipeline_data_final        637,502 rows
-   Account: KEY_ACCOUNTID -> VW_SFDC_DIM_ACCOUNT_LIVE.ACCOUNT_ID    resolves 100.0%
-   Record types present: Sales Parent 632,882 + Global Ultimate 4,618  (Edwin's question)
-   Owner:   the fact also carries KEY_ACCOUNT_OWNER, 100% populated, and it agrees with
-            the account dimension's OWNER_ID on 98.9% of rows. The account dimension is
-            used below because it is the audited source; swap in KEY_ACCOUNT_OWNER if
-            Lynn prefers the value frozen on the fact.
-   ===================================================================================== */
-SELECT      f.*
-FROM        Sales_Planning_WS2.dbo.pipeline_data_final AS f
-INNER JOIN  BMS_DATA.DIMS.VW_SFDC_DIM_ACCOUNT_LIVE AS acct
-              ON  acct.ACCOUNT_ID = f.KEY_ACCOUNTID
-              AND acct.ISDELETED <> 1
-              AND acct.ACCOUNT_RECORD_TYPE_NAME IN ('Sales Parent', 'Global Ultimate')
-INNER JOIN  chain  AS c  ON LEFT(c.covered_user_id, 15) = LEFT(acct.OWNER_ID, 15)
-INNER JOIN  people AS me ON LEFT(me.USER_ID, 15)        = LEFT(c.manager_id, 15)
-WHERE       me.upn = :signed_in_upn;        -- e.g. 'aabohler@amd.com'
- 
-/* =====================================================================================
-   2) SELL-OUT TARGET BY PARTNER
-   Fact:    Lynn's partner sell-out upload       426,768 rows
-   Account: KEY_PARTNER_SFDC_ID -> ACCOUNT_ID, restricted to the partner record types so
-            an end-customer account of the same name cannot match.
-   Owner:   the partner account's OWNER_ID — a Partner Sales Manager. 117 of the 173
-            partner-account owners do NOT appear in the pipeline approver table, which is
-            why the roll-up here is MANAGERID and not the pipeline approver levels.
-   ===================================================================================== */
-SELECT      f.*
-FROM        <partner_sellout_fact> AS f
-INNER JOIN  BMS_DATA.DIMS.VW_SFDC_DIM_ACCOUNT_LIVE AS pa
-              ON  pa.ACCOUNT_ID = f.KEY_PARTNER_SFDC_ID
-              AND pa.ISDELETED <> 1
-              AND pa.ACCOUNT_RECORD_TYPE_NAME IN
-                  ('Partner/Site', 'Commercial Systems Channel',
-                   'Consumer Systems Channel', 'Systems GTM')
-INNER JOIN  chain  AS c  ON LEFT(c.covered_user_id, 15) = LEFT(pa.OWNER_ID, 15)
-INNER JOIN  people AS me ON LEFT(me.USER_ID, 15)        = LEFT(c.manager_id, 15)
-WHERE       me.upn = :signed_in_upn;
-And she asked us to keep it separate as well, right? Uh, that's what I'm thinking. Separate means where do I show separate?  I just... the UI. I think they wanted us to show an separate tab, right? Sell out, mix well as well.  Which comes from the fat table. In the day before yesterday is called. I didn't know that.  Is that? I missed it, but, uh, You mean, uh, in that particular page where we show like salin, sell through the pickboxes on the top, there we are going to add one more pubs. Yes, that's what, that's what, I guess, yeah.  Lynn. Yeah, basically, she'd see the current sellout tab, right? shows the partner level target, but she was so, oh, I think she asked for a separate tab using the mixed valuation fact table.  And and that's the data that she has share also has. We can still ask that today. If the next one.  Okay, she she put some sellout attribute from that Mixwell view. Let's assume that's what the new tab is for to be, new view. Um, so this new view, at what level we have to show.  Uh, level in the sense, like, the access, everything. Hierarchy. For the new view, I, 12nd.  I'll open the Excel file that she was showing that other day. I will share this tonight. This is the cook.  Oh, okay. But here is where I see this a lot. So it is there somewhere in this view.  Yeah, I think so. So this will be a new view, but what like, I think for this, I think we'll get the DPM filter on, I guess, more than the hierarchy, I feel like. Uh, because, uh, in that Excel that she shared, right, the other one that, uh, Rutvik was validating.  And right now we are using, let me see. This is Takori, that we are getting it from, this table. Okay?  Mm hmm. This has sellout also, okay? sell, sell, sell, sell.  One, two, and amount. Right? And we have added all the colops that is needed for the UA, because these are acting associates.  Okay, the theater of the direct. Okay, okay. Ruthwick, when I ask for the cori, this is how it should be.  So this is not the exact thing given in that notebook. that Lynn shared. I added all this because the UI needed. What she provided is only this.  This and the pillow section. I know, this is like, you know, small thing, but I ought to spend time understand why I need to add this at what level I can take the data and then actually, right? But that is exactly it needs to be.  So, and this kind of Recrement. It's got, yeah. So we know where the data is, right?  And we know some critical things that she pointed out, how this should be. But whatever additional things needed for our UI application to work, we are to think on that. Yes, got it, yeah.  And yeah, I think... This is the good we are using. So in this level, it will be, again, GTM once, whatever view that you're seeing for selling.  That's the same level we have for sellout also. But generally sellout will be displayed in a different way, right? It's a lot is where you have the partner view.  Yes. this view, you don't need a partner view. No, I don't think so. I think from what I can see from the materials that she has shared, it's funny they sell out mix well.  And then sell out partner is like... So the sellout, see, you know what is the view for selling, right? Yes.  It's a, because the 2 level. Yeah. Sell through also, custard 2 level, IRK.  Yeah, yeah. And now we are going to add something called sellout. Okay.  That will also stay with custard pool level. Is that true? Uh, Celin is going to be in Gustu.  Yeah, that's right. Sell through is going to be in custody. right? Yes, the seller would also use the mixed valve meshes from this query same.  Yeah, I think it's also in the same available level as the Custo, right? We can we can dis- actually we can confirm on there. Okay, and one more thing.  The current sales, right? Okay, so now we are going to have 2 different sellout. Okay?  One is mixed well, sellout, another one is normal sellout, right? Yeah. So the normal is adote, we will be showing the hierarchy with the partner level.  Yes. Mix wells a lot will be showing at the test to level. Yes.  Okay. So now I'm clear with this one. I need similar OE for sellout with partner hierarchy here.  Who has that? Salute with partner hierarchy. Yeah, that's what we need to show in the UI.  I, I, yeah, if I use this story, I'll get all the things needed in the UI for selling them through and this news a lot also. It's done. Yeah.  The data set is in a form. And I have taken only last 2 years. don't need everything. Right?  Okay. So, I mean, previous year and future year. Okay, yeah, I can, I can modify it very.  So yesterday I sent the query, right? So that's that's only for the hierarchy. to get that, uh, Scenes hierarchy. So, we can make it...  Yeah, 1st of all, you know? Normal sellout, uh, the partner level, you mean? Ah.  It's in the fact table, right? It's in the fact table. Uh...  Not this back, right? This is not. No, no, no. this one.  I think it's pipeline data final or something. I'll conform on that. Basically, what I need is for remaining 3, I need that worry like this.  I climb, margin we don't have, right? Margin, I think, based on Ruth Pics, is a story. We need some Excel up floor where they will upload that mergin detail, please.  Yeah, anything so yes, yes, yes. But we need to know that structure of it, only then we can build it, no? We need some sample exempt by, do they have?  Yeah, yeah, I think she has sent sent something recently, like the last material that she sent was a GM percentage. Uh, file. It's on the group only.  Okay, Ratwi, can you find which one that would D, that XL? And then pipeline are also available in some fact, right? My place is not a except bike.  No, it's available as a proper... Sorry, I need that clearly about the sellout with the hierarchy. However, the UI needs to be.  Okay. They're also going to be in a cus 2 level or like what, right? Oh, you know, it's a partner level that I don't have a question, but I'll clan level.  Uh, so you provided the high ranking, but I also need the amount linked with that, like this point. Right here, I have Tesco, and I can ask for this. It might be that in the same factor like this, I don't know.  No, but I just need that. We just finished this one, so I didn't. Yeah, I think we, that is what gives us join.  Yeah. I think, yeah, we can get the hierarchy. Second one, Northwake, uh, the Excel file, uh, the structure of the Excel file for, uh, RG.  Uh, the upload thing, right? Okay. Yeah, and also analyze that data, whether that would match with, like, so far, I think they haven't tied on how the margin viewers would look like, right?  Did we? No, no, no. We haven't seen it any sun.  I mean, do you have that sample HD table, send it to me? A stable file that, that this, and PO. No, okay, okay, okay, okay.  Okay, so far what we have done is we have designed that Cipro configuration. We redesign a little bit, but to maintain the functionality that they ask. Okay.  And, uh, uh, finished the, uh, I mean, user setting, application level is a setting. And then right now we are working on the started to sit with the new data search she provided. That's where we are in.  Okay, okay. Yeah. That's a...  So, yeah, here's where like that sellout mix valve will also come, yes. Yeah, I made 44 this exact thing. It doesn't have to be like an O Q3 as a separate column.  That's not the point here. I need all the columns needed to build this field. Mm hmm.  Okay. I think there's a PDM column, there should be manager, there should be seller and partner, and there should be a, like, the calendar, table linked and, uh, I mean, if it is the Albanitarian, the, I think fact table should already have the current linked and they should have some state of data. Yeah, yeah, they don't have it again.  Oh, they would have, like, an Q3S value. That is also fine, right? And then, uh, all the freighters would be, I don't know, what under filters needed.  If we get this, then we'll figure out what other filters would be needed. Okay, yeah. And then what?  So, these, these 4 things, and additionally, we'll also be needing that sellout mixed valve. Uh, so, in this sellout is going to be. A lot makes not pick up the value, bro, but not we need to confirm this sellout next while will also be displayed in this manner.  I mean, the custom pool level, not this, but... That's 2 level, basically. Like, suddenly and something.  Like, and then throw out the mixed valves and out. All 3 will look like same view, but values are different. This a lot will be partner level.  Pipeline, we don't have the associate, right? We do have it, yes. I think it's available in the pipe, that's the pipeline final table, right?  That, yeah, I think we do have the source for that. I need a body for the pipeline also. So one is this a lot and pipeline, I need a query and GM percentage, I need the Excel pipe.  And also, you have to validate whether the XL file is sufficient for, I think, XL probably should have a potter. And uh, this is Rician hotels they have. I don't know.  There's northern, units should be there and it's well, I'm not sure. Why Mixwell will be coming into GM? Okay, maybe revenue wise they are calculating the percentage again.  Output is percentage, but based on the revenue or the unit level. Units, okay. And the percentage number will differ, whether it is unit level or amount level.  Okay. Um, but I don't know what other attributes we would need. That also means last number.  Yeah, and for the filters, right, for the sell in, sell through, sell out, it filters in the sense that data visibility, access product. So, from my understanding, DPM applies for everything, right? All these.  That we added all those, you know, 10 hour, I think, 8 or 7 that she already provided in the chat. We, we added all those. And all those comes into, just be also as a filter.  Okay, so the DPM, is it coming from the same security table? I still don't know what is NAPI. I still don't know what is.  What is the name? Okay, so DPM is basically that security layer or meshes, row and columnize permissions that they follow. So who can see what, right?  And for that, they have like 3 or 4 tables in their data. Even in the semantic model, right? So based on that, users can access certain, uh, you know, like cost or units or what specific value columns they can access.  So for that... So we have it in the data. Legos, Legos, Lego, and then we do have it as a semi.  Yes. So I know the raw table's name, but I just start to see how we are going to derive the relationship to the pipeline table or the fact table. That is very critical norm.  Yeah, but but that's that's strength forward. Saigonese said. You're showing the semantic model.  It had all that required, you know, like things to just directly join and get their relationship. So I just have to go and see, figure it out. Okay.  So, this, my question is whether this DPM, uh, it applies to all the fields, since it's metric and that's what Edwin also mentioned, right? yesterday. It's global, global filter.  Secondly, it is that sales hierarchy, and that applies onely to the cello partner, and then the pipeline. Third one is going to be our ciprol. So it's basically going to add on top of east both.  It's also global. We'll restrict the axis based on the cipro as well. Visibility wise.  Yeah, yeah, yeah, understand. Belzam's in pro, but based on Cipro, there's not going to affect the selling. Uh, like, like which one?  Okay, let's say here. I'm saying like, yeah, they can see certain revenue, right? Mm-hmm, Mm-hmm.  And a particular group. So, I still don't know how the person is going to come into this role. That is, she provided Excel, but there is a juggle for that.  Yeah, I think she has to provide this role mapping. We can confirm that today. Okay.  So let's say you are part of that 1st role. And when you come in, you will be saying that's Selim. Okay, that is one thing.  And then role level, if they again have, like, no, you can see all customers, you can see all segments. You can see all regions. So it's also filter at the rollover, right?  If I put just only North America, then you are going to see only North American record here. The numbers will change. Yes.  That I am Korean, right? I just need to know that the person to roll mapping data. Other than that, operationally, this is okay.  But other 2 processes, you just explain, tell me again. So, so, DPM Mandu, whatever PC, right, in terms of metrics, whether that person should see, see this specific metric, selling, selling, in the cost, either law. Like let's say cost units or something, something like that, right?  I like a bit, uh, selden order, revenue, bakan maselli, not a quantity bakan, man, India option on the wrong. Okay. So, yeah, so they, yeah, that's what that, that's what Edwin was saying instantly.  So they already have some rowan access level control that they have built. They want us to like, you know, like try to reuse the same thing on top of this one as well. As one of them.  Okay, we can get that. To be know, which one? Yeah, yeah, yeah, I don't know, yeah.  Think of it also was, he was also like, planning to work on it. I need to have all this data source clearly not captured. Only then development will be able to like accomplish, otherwise it's going to be confusing.  Yeah, the data source is clear. So it's, if we go to that semantic model, there are all the same. In a way, it can be used as per this UI, what the application means.  I need that level clarity. Yes, yes. That one is sorted, and this, we just have to integrate the sales hierarchy for the other 2 things.  Salout, partner, and pipeline. Okay. Anything else?  Yeah, I think, yeah, that's it. So, so for today, uh, uh, let's see, if Italian makes it the high level, but, so, I'll show it to him. Oh, you'll need to join up.  I'll disconnect this on holidays. Uh, run it from the big screen, not this. Okay.  I don't know, go to Yusuf setting first. So, at one point, this data loaded, even if she asks something, uh, tell her like that's a temporary tamest kind of testing something. I like that.  Okay, that is basically a replacement of the fabric pipeline. Right now, I don't plan to build the 5 pints through, it's there. This is where I will be refreshing the data from all the Legos, put it into SKLDP.  Right now, the application is connecting to SLDB, we started out, but it is working for only one percent. Okay, fabric sequel DB, right? Yeah.  Okay. So, this is the 3 role that she mentioned. Okay, so we have this 3 roll.  At this 3 roll, you can set the permission at the page higher level. Okay? Which which they can go, and whether they can edit or it's a need only for them.  That's 11. Okay. Only these three rolls, that's what she she told. don't know how DPM is going to come in and get the idea of the thing you have to decide.  Okay, okay. And then? Now go to...  Okay, go to your sir. So from the user tab, they can add, I think that's YouTube too. So here, you can add a user and set the boat, which roll there, but it is application level, level, road.  So, pro is different. Okay? So all are being considered in the reception.  I, huh? It consecutive this. No, no, no, no. , , , , , , Okay, go to Target to sit first.  You know, we'll also have to ask that mapping to be provided to who goes where? So, targetership, uh, This data will come from the new data set. Okay, that we are working on, but this is the view.  So you have this just 2 view with certain filters here, unselling, sell through. But if you go to sell out, it's a partner, lover, hierarchy, but that is a tummy data, based on your body, will change it. Okay.  Yeah. And then, pipeline, we need to figure out GM, we need to. I mean, Kori Weis, I need these two.  Yeah. So after this, you know, I maybe before this, a lot, we'll add another slope. Yeah, mix.  Okay, okay. And we need to confirm whether it's going to be on the custom level aspect, the mix well. Right.  Okay. Next, what is it pro configuration? I mean, the cipral configuration, uh, come down.  I don't know why we have to change it. Okay, set plan list won't be here. Okay?  Only one is not a game, it's... Okay, this has to be a decent little bit, but the concept is here, you can configure the role with that plan and set the permission, which will be equal unto the same filter available in target. I'll just...  Okay. Then, okay, uh, now, in Igandhi Pandu meeting, uh, RFN front, uh, 9 jump. Like, either, either maybe like we can show this to them and we can also ask for the clarification regarding that uh, database, mix well, whether it's going to be on what level, and then maybe we can also ask them all those filters, whether DPM is going to be global.  Other longer we can clarify. And then we can ask for this a parole configuration. Okay.  Yeah. Yeah. All right, thanks, yeah.  Okay, thanks. Bye. Yeah. 
-
-
-
-
-
-1)Hello? Ah, yeah, yes. Hi, Karthik.  So I just wanted to understand. So should we include those screenshots of the application like the UI into the training material? Yeah, yeah, see, the training material in the sense, uh, like, it's kind of an off giving a workthrough in account.  Okay. demo. Demo is basically a documentation of a demo that that's what should be the training material. Like, you know, how to give access to, you know, a role out at the application is not working for someone, right?  Recently. Okay. So how to do that?  So it's a demo, right? So we just shown, like, you know, it needs a setting, we can go on that, a user to a particular role. We have only these 3 roles, all those things.  So it's a, you just document that at home. That should be the training material. And along with that, there should be some description here and there, like, what this one and what's the purpose of whatever we.  So, Karthik, the word for the word file that I sent, so that is, so that kind of explanation is correct. Is that what you're saying? There, I don't see, that's a description of what each page does, right?  But in the page, what other you can do and how you can do. That needs to be there, no? Okay, okay okay.  Uh, okay. So training, but real is not the description of the page, right? You see that.  Simple, and if you need to understand simple, like, you are documenting the demo. So let's say some demo call is happening. Whatever you are going to talk in the demo, that's what should be there in the application.  So instead of going and giving a demo to someone, you give this document. and they should be able to understand. how that toll works and how to use it. Okay, okay. And also like Louis was mentioning that we have to include all the rules and give a quick workthrough of all the roles, like admin and everything.  Yeah, only these 3 year old now. Yeah, yeah. And she also mentioned like an Aussie-Pro list managed separately and these 3 roles have been can do everything, right?  And simpler what they can do and of those we have. simply people. Simple leader is the one who will be approving the, the entire plan, subcommittee, instead of that only, we are the same leaders, right? And simple aner is the one who could be approving.  They are equal to sales management in the mark-up screen. Remember, in the markup screen, in CPR, in CPR, there's 22 roads, sales management and the subcommittee. Subcommittee, yeah.  Those 2 is conducted intosive planner and sales leader. So you give the explanation of what this role can do. Understand, understand.  That's it. So yeah, I will also like reach out to Lynn and try to get that document as well and then create one. Uh, yeah.  Hey, you just say yoga on that floor, I am. Yeah, yeah, the floating. you can see it from this off screen. No, the call is sec, take it from there and then modify it and, you know.  You don't have to just use the exact one, right? You are, like, based on your understanding, some modification needed, add that also. Sure, sure, I take sure.  Yeah. Okay. Okay, I will try to do that instead.  And I need this Excel. Do you have both XL? I believe, so I is sending you the Axels.  Let me check with him real quick and send it to you. And I also get that. Okay.  Okay, you checked with him whoever said, that's fine, but I need that today. Sure, sure, Pradik, yeah. Okay.  Okay, thank you. Thank you. Thank you. 
-
-Process flow should be something like what Lynn shown today to add it tothe ppt and into the training doc as well
-The training doc should also show awalkthrough of the application with description and steps for what each role can do and how?
-
-
-The training material should be a written version of a demo. Someone new should be able to read it and learn to use the app without anyone giving them a demo.
-
-Your current Word file describes what each page is. Karthik wants what you can do on each page and how to do it, step by step, with screenshots of the app. Only a short line on each page’s purpose.
-
-A simple test: take whatever you would say while demoing a screen, and put that into the document.
-
-What it must cover
-Step-by-step how-tos with screenshots. Example: giving a user access: Admin → User Settings → pick the user → assign a role → save.
-The 3 roles, and what each can do. There are only 3 roles now:
-Role	What it replaces in the earlier mockup	What it does
-Admin	—	Manages users, roles and access
-SIP Planner	“Sales Management”	Reviews and approves SIP changes (first approval)
-Sales Leader	“SIP Committee”	Final approval of the whole plan
-“SIP Committee” goes away. AMD said in the demo call that the real committee is executive-level, so the Sales Leader does that final step instead.
-The SIP role list (who holds which incentive-plan role) is managed separately. That’s my reading of Lin’s point. The transcript is garbled there, so please confirm it.
-A short purpose line on each page, so the steps make sense.
-How to build it
-Start from the demo call recording or transcript. Use what was shown and said as the base. Karthik said you don’t have to copy it exactly, so fix or add anything your own understanding says is needed.
-Get the inputs:
-Lin’s document (you said you’ll ask her).
-Both Excel files (the role config and mapping Excel). Karthik needs them today, so follow up with whoever has them.
-Take screenshots of each screen in the order a user would actually work.
-Suggested outline
-Introduction: what the app is (WS1 Sales Planning → WS2 Target to SIP), and how to sign in.
-Roles and access: the 3 roles, what each can see and do, and how an Admin assigns a role.
-WS1 – Sales Planning
-SISO Overview: reading actuals vs forecast, using filters (BU, MNC, region…), rows per page.
-Scenarios / Optimizer: set the WOI band, pick a goal, set limits (e.g. sell-in ±25%), run, read the result, compare with the baseline, save a scenario.
-Lock and re-optimize: lock one piece (e.g. an account), then optimize the rest.
-Target Details: viewing a scenario by region, quarter and customer.
-Funding Programs: create a program, choose the quarter, rate card and basis.
-WS2 – Target to SIP
-Target views: Sell-In, Sell-Through, Sell-Out (hierarchy down to partner), Pipeline, GM.
-Changing a SIP quota: edit, add a reason in the comment, submit.
-Approvals: SIP Planner approves → Sales Leader approves; send back with a comment; rows stay locked while pending.
-Versions: working table → dated version → final version → export.
-Admin tasks: adding users, changing roles, and what to do when the app isn’t working for someone (Karthik’s example).
-Glossary: BOH, EOH, WOI, MOF, AOP, SIP, MNC.
-
-For each screen, use the same format: purpose (1 line) → screenshot → numbered steps → what each role sees or can do there → notes.
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-Mm-hmm. I will record this as one second. Okay.  We need to create a table... Do we have the record permission? Can you record this?  Uh, is that a coincident? No, I don't think I can record it. Not able to see.  Okay, okay. The call probably could be seated. Nope.  Okay. So, see, basically, when a user signs in through entra or something, right? So you can extract a UPN or this indeed.  Basically, the remake, look, the chart idea or email. This is called as the NTAD, Federation identifier. Okay.  So, using that Federation identifier, so main purpose of our DPM is what we need to hide these values for them. It shouldn't be visible. Mm-hmm.  Yeah. So across all the all the 5 or 6 factories, we are one, two, three, four, five, six, 16 minutes, right? So it's basically row level security.  RLS is DPM. Okay. So, How we are gonna do it is, Basically, when a user signs in, they'll have a, they'll get a ID user ID or like email.  You basically have to map it against this NTID table that we have viewed in EMP, PRMSN, right? You have to map it, again, is this? And then this column has like your dim, has value on everything, so.  Yeah, super red. You have all these values, right? So these values, if you see, they will be available in each of these.  Like, let's say I'm opening the red. I don't know if it's not opening. Good 12nd for me a second.  I don't know why this is not working. Give me a 2nd. Sorry.  Well, actually, this is just a idea that I had okay. Maybe we can try this out. Because I don't see a way that we can use the semantic mode.  So I was checking for options and everything, so what Claude suggested was like, uh, like creating a table is a better option. So if we use the semantic model, then we have to Dax squid in everything, right? So that might take a little longer for the user to, you know.  Not tax square, you know, like, uh, I mean, yeah, that's where is one option, but like, uh, what we can do is like, Wait, I'm just thinking. And I've noted a town weight. I'm just thinking how I can explain it easy.  Okay, so basically we have this final table, right? Like, I mean, I believe this is the concatenated version of all these cities. That's what Lin said.  Yeah. So it has all these values that it gets here. Uh, What we can do is We already know a user list, right?  We do have like all the list of users using this ID. Like they did from the user team. From that user table, we can join or map all these IDs for a direct match and then based on the value, right?  So users will have A direct join in this table with respect to values for them. Okay, I already need to have it. So we can we can use this particular value.  To map against this user ID and this value to map against all the other colors that we have kept. So if you open orange, okay, purple, it's not working. Wait, let me open something that works.  Okay, gold. okay. So gold money has these these values, right? So we can use these this main table. to get the value of or the color of what exactly they are, right?  So, for example, if you see, let's check if it's there in your first. John stays. Oh yeah, he's here.  I saw him on the tier. Right? So here his value is global commercial America style, right?  Okay. They must go to market. GTM worldwide.  This this is, right? So we can take his ID and map it against all the color tables that we have to figure out which one he is he belongs to. He go here, he belongs to the value gold, yeah.  Right. So in turn, we know that gold has certain certain features or capabilities. So if you go to the value chain, So these are all people who can see the sending values, right?  So they they should they should only have access to Vasilian Mali. So what exactly we're trying to do is we are going to map the uses based on their values. That's it.  So how we have to do it in terms of the application is. So We have already created 4 or five, 6 stack tables, right? So you have to map all these columns.  I mean, all these tables, to that fat table, based on their user ID. Okay. That's their relationship.  Okay. You're just, you're just brainstorm it. Like based on your understanding, how you can do it.  I'll send you a detailed flow on everything tomorrow. More like a slow day, you know, maybe you'll understand it better. Okay.  So for now, just understanding this thing. You have to map the user to their respective values and then do the fact tables, right? Yes, values, what exactly they can access and have control over?  those things, right? That's what that's what is happening. Yeah.  Mm-hmm, okay. So, some research on this. I'll tell you the flow tomorrow of how we can do this correctly.  Got it, got it. So yeah, I try to figure out something. Uh, yeah.  But tomorrow then even I will have a like better understanding of this. How to, you know, come up with a approach. Okay, sounds good.  Uh yeah. All right, yeah. So, so in the master table, we can see that like there is global commercial, global, commercial MDC.  Okay. But in the, go through the data 1st and like try to see like what exactly each of those tables are 1st. Mm-hmm.  So it's not like only you should see that one single table, right? You need to see all the data. So, understand what each of the color and each of the table is doing, the security table.  You have even the security mega region product to value chain BP to so many tips. So see how those are in our application and how you are going to use them in our application. Okay.  We have to create a table, sequence. I mean, yeah, okay. Yeah, I'll try to send a flow tomorrow in the morning if it's possible.  You do some research. Got it, got it. Sure, sure.  Okay. Okay, yeah, sounds good. sounds good. Bye, bye. 
-
-What this call was about (short and simple)
-
-Main point: DPM is row-level security (RLS). Its job is to hide data a user isn’t allowed to see, across all 5–6 fact tables.
-
-The flow your teammate described:
-
-User signs in through Entra. The app gets their UPN / email, which is the NTID (federation identifier).
-Look them up in EMP_PRMSN (employee permission). Per Lynn, this is the final, combined version of all the security tables. It has the user’s ID plus dim and value columns.
-Map the user’s values to the security tables: the color tables, value chain, VP2, megaregion and product group. That tells you what they can access.
-Example: John’s value is “Global Commercial America” (GTM worldwide), and he appears in the GOLD color table.
-Value chain example: users listed for sell-in should only see sell-in values.
-Connect all of this to the fact tables by user ID, so each user sees only their rows.
-
-Other points:
-
-Your teammate (and Claude, when they asked it) also thinks creating a table is better than using the semantic model. With the semantic model, everything would go through DAX queries, which could be slow for users.
-They suggested joining the user list (from the user table) to these values by direct match on ID.
-They’ll send a detailed flow tomorrow morning.
-
-Your task until then:
-
-Go through all the security tables, not just the one combined table.
-Understand what each color table and each security table (megaregion, product group, value chain, VP2) does.
-Think about how each one will be used in the app.
-What this changes in our approach
-EMP_PRMSN may already be the combined table. If it is, we don’t need to union the 9 tables ourselves. We can use it directly, or build from it.
-There’s a GOLD color table. It wasn’t in the model notes or my PySpark code, so there may be more tables than the 9 we listed. Check the lakehouse for every VW_DIM_SECURITY_* table, and add any missing ones (like GOLD) to the code.
-Check what each color means. We know Blue, Green, Red, Purple and Orange, but not Gold.
-
-To check before tomorrow’s flow arrives, compare EMP_PRMSN against the individual security tables for a few users. Do they show the same values?
+ Check that the 3 Karthik views have all the DPM keys.
+ Write the filter logic: NTID → allowed values → join on keys (rows) + colors (columns).
+ Run it locally with the impersonation dropdown, read-only.
+ Confirm the email from sign-in matches the NTID.
+ Message Karthik.
+ Review the first 15 slides before Monday’s demo.
