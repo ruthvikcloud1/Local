@@ -1,3 +1,39 @@
+WS1 filter dropdowns – options hidden behind page blocks, and scroll moves the page instead of the list
+
+Description:
+On most WS1 pages, when a user opens a filter dropdown, the options appear behind the block below it, so they can’t be seen or selected. For example, on the SISO Overview page, the Period filter’s list goes behind the Beginning On Hand, Sell-In and Sell-Through cards. Only the first two options are visible (see attached screenshots).
+
+Also, when the user’s cursor is inside an open dropdown and they scroll down, the whole page scrolls instead of the dropdown list. Scrolling should move the dropdown options, not the page.
+
+Acceptance criteria:
+
+On WS1 pages, an open filter dropdown shows all its options in front of the blocks below it, not behind them.
+With the cursor inside an open dropdown, scrolling moves the dropdown’s options and not the page.
+
+Fix: WS1 filter dropdowns hidden behind page blocks, and scroll moves the page instead of the list
+
+Problem
+
+On most WS1 pages, an open filter dropdown’s options show behind the blocks below it. Example: on SISO Overview, the Period filter list goes behind the Beginning On Hand, Sell-In and Sell-Through cards, so only the first 2 options are visible.
+With the cursor inside an open dropdown, scrolling moves the whole page instead of the dropdown list.
+
+What I want
+
+An open filter dropdown shows all its options in front of everything below it, on every WS1 page.
+With the cursor inside an open dropdown, scrolling moves only the dropdown options, not the page.
+
+
+Don’t break anything
+
+Change only the dropdown display and scroll behavior. Don’t change filter logic, selected values, data loading or any other functionality.
+Keep the existing look (fonts, colors, width).
+Check that dropdowns still close when clicking outside, still position correctly near the bottom of the screen (opening upward if needed), and still work after the page is scrolled.
+WS2 pages that share the component must keep working.
+
+
+
+
+
 So the in the sip approval page, Sales leaders should see only their submitted requests, not the others, others request. So whenever they sales reader, whenever they submit a quota, change quota and submit it for approval, right? They should only see their, their quota changes submitted for approval in the super approval page.  They shouldn't see others changes as well. Okay, yeah. Maybe some other sales here, some other person would have submitted it, right?  So they shouldn't see theirs. So you have to change this one. If you need more details, it's there in the description itself.  Like the one that you added only basically. So that is one thing. Uh, 2nd one is subregion filter is not working in Selo Bay partner.  Seller by partner, subtregion is not working. Yes, sub region is not working, so I've even sent it in the group. So basically they want us to see if that relationship is correct.  So check is the data is correct 1st. Okay. So how we are getting this sellout by partner, check that.  What table Karthik is using? So basically you have a query, there are 3 staging tables. And also like a query that we have created based on what Lin provided.  So, we need those 3 staging tables, those 3 staging tables were provided by Lynn as well on, on, on the teams, right? Dot CSV files. So, with that and that query, we are getting this particular sellout by partner tab.  Okay. So in that tab, we have to see why we are not getting the subregion column in that. And even if we maybe we might be getting it, but why it is not showing it showing like up in the UA. we have to figure that out.  Okay, okay. Okay, understand. Understood.  Yeah, these are the 22 things. Try to complete it before end of the day. I mean, 1st one is like pretty straightforward, simple, let's zip up rule.  Just to change, make sure nothing breaks though. Okay, okay. Like, basically, why is that the approval that you send, right?  It all gets updated in the, uh, database, like all all our like events, right? So whenever you send send an approval, quota, change a quota, send it for approval, and even will be created. So, basically, with that even, a lot of things happens right in the back, like, notifications should be triggered in that notification.  Um, if you are plugging the email notification that should also be triggered. So these things are already in place. Like we have the code for that.  Uh, and also, Nothing should change, right? Like, in terms of like, uh, any other functionality. Only dysfunctionality should change.  Okay. To make sure that you prompted in such a way. Got it, got it.  Okay. Correctly. And then test it out, like, locally, this out is that fix that you ever played is working or not.  Understand. Okay, okay. Okay.  So, yeah, do this, you can pull the branch, uh, I think it's size and those mining. Yeah, I have just like recently downloaded it and I'm trying to host it now. So what, yeah, what he can do is work with visual studio code, not with...  Yeah, I'm working with visual studios or something. Yeah, even in visual studio code, right, what he can do is he can just taste the branch directly. Instead of copying it into a folder, downloading and compting, directly pays the branch link, the entire branch link, right?  Gitub. Sai Santosh, something. So paste their entire branch.  Ask it to pull from that branch. And save it in the local folder, and, you know, like, and after that, you can work on it, because it will do it for you. Got it, got it, got it.  Understand, yeah. You can do that in your existing window as well. Mm-hmm, I understand, yeah.  Yeah. So make sure that you just don't break anything, that's it. Like, it's not, not a big deal, like...  Anyways, I'll be testing it in the, like, testing it locally and then pushing it, right? Okay, okay. So, so 1st tested locally and let me know, we can we can have a call and like we can see.  If it's working correctly and everything. Okay. Okay, so this is one thing, the 2nd one thing is, like, that subregion.  Sea wide's not working, that's it. Okay, okay. Understand.  Yeah. Sure. Mm.  So for those stating CSV files, and the very should be available in, uh, Lim, Lim, sir. I mean, to the chat. Or the ones that I have sat in the group as well.  Probably I would have shared in the geek mine sales planning group. MD on MD. So that, yeah, checking that or else, like, see where it is pulling the data from.  Okay, right, I'll go through it, yeah. Okay. Okay, sound good.  Sounds good. Okay. Yeah, let me know when it's done, yeah.  All right. Bye.
 
 Task 1: SIP Approval page shows only the sales leader’s own requests
