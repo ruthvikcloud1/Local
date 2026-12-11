@@ -1,40 +1,18 @@
-1. #13454 – Pipeline Distribution
-Status: Implemented
-SIP Planners can distribute Pipeline for review.
-The Distribute action appears only on supported tabs.
+1.ST Forecast – SISO Overview Page
  
-2. #13455 – Quota Editing on Partner and Pipeline
-Status: Implemented
-Authorized Sales Leaders can edit and submit quotas on both views during the open window.
-Changes follow the existing approval workflow.
+Display the ST forecast generated using the best-performing forecasting model.
  
-3. #13456 – Multi-Tab Review Packages
-Status: Implemented
-Planners can include multiple eligible tabs, including Pipeline and GM%, in one package.
-Each recipient receives one notification listing the tabs they can access.
+2. SO Forecast – Target Details Page
  
-4. #13458 – Share Approved Plans
-Status: Implemented
-Planners can share an approved version with selected leaders and managers through a view-only link.
-Fixed a direct-link issue to ensure regional access restrictions are applied when recipients open the plan.
+Display the SO forecast in the Target Details page.
  
+3. SISO Overview Page – Data Segregation
+Provide forecast and performance views with segregation at the following levels:
  
-5. #13459 – Self-Approval Rule
-Status: Pending Lynn's Decision
-Reviewed request and version approvals.
-The current workflow allows self-approval.
-Awaiting confirmation on whether self-approval should be blocked for everyone or allowed for specific exceptions.
+Region
  
+Brand
  
-6. #13460 – Sell-Out by Partner Guardrail
-Status: Implemented
-Planners can change and save the Partner guardrail.
-Sales Leader edits follow the saved limit.
-Other tabs retain their individual settings.
+Customer
  
- 
-7. #13462 – Business Filter Defaults to All
-Status: Implemented
-All six target tabs now open with All as the default business filter.
-Verified that the initial data request matches the selected filter.
- 
+Quarter
